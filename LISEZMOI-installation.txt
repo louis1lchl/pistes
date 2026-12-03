@@ -1,0 +1,42 @@
+PISTES & INDICES — installation sur iPhone (hors ligne)
+======================================================
+
+L'application doit être mise en ligne UNE fois pour pouvoir l'installer sur l'iPhone.
+Ensuite, elle fonctionne entièrement sans réseau. Hébergement gratuit : GitHub Pages.
+
+A. Créer le compte et mettre l'application en ligne (sur ordinateur, ~10 min)
+---------------------------------------------------------------------------
+1. Allez sur https://github.com/signup et créez un compte gratuit
+   (retenez votre nom d'utilisateur, par exemple « marie-pistage »).
+2. Cliquez sur « + » en haut à droite > « New repository ».
+   - Repository name : pistes
+   - Cochez « Public »
+   - Cliquez « Create repository ».
+3. Sur la page qui s'affiche, cliquez le lien « uploading an existing file ».
+4. Décompressez le fichier pistes-et-indices.zip sur votre ordinateur.
+   Ouvrez le dossier « pistes-et-indices » et faites glisser TOUT SON CONTENU
+   (les fichiers ET le dossier « packs ») dans la page GitHub.
+   Attendez que tous les fichiers soient chargés (barre de progression),
+   puis cliquez « Commit changes » en bas.
+5. Dans le dépôt : « Settings » > « Pages » (menu de gauche).
+   - Source : « Deploy from a branch »
+   - Branch : « main » et « / (root) », puis « Save ».
+6. Attendez 1 à 3 minutes. L'adresse de votre application est :
+   https://VOTRE-NOM.github.io/pistes/
+
+B. Installer sur l'iPhone
+-------------------------
+1. Ouvrez l'adresse ci-dessus dans SAFARI (pas Chrome).
+2. Touchez le bouton Partager (carré avec une flèche) > « Sur l'écran d'accueil » > « Ajouter ».
+3. Ouvrez l'application « Pistes » depuis la nouvelle icône.
+4. Touchez « Télécharger les photos » (en Wi-Fi, écran allumé).
+   Si le téléchargement s'interrompt, relancez : il reprend où il s'est arrêté.
+5. C'est terminé : l'application marche en mode avion.
+
+Remarques
+---------
+- Vos statistiques sont enregistrées dans l'application sur ce téléphone.
+- Si vous supprimez l'icône de l'écran d'accueil, les photos téléchargées sont effacées
+  (il suffira de réinstaller depuis l'adresse).
+- Les photos proviennent d'iNaturalist, sous licences Creative Commons ;
+  l'auteur est crédité sous chaque photo. Usage personnel, non commercial.
