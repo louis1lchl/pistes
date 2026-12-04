@@ -142,7 +142,20 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 8px;
 .modal>div{background:var(--card);border-radius:16px;padding:20px;max-width:420px}
 footer{padding:30px 0 40px;color:var(--mute);font-size:13.5px;border-top:1px solid var(--line);margin-top:40px}
 .hide{display:none!important}
-@media(max-width:860px){.play,.fhead,.ind{grid-template-columns:1fr}.stage{aspect-ratio:1/1}}
+.vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.scan{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start}
+.crop{position:relative;margin-top:14px;border-radius:16px;background:var(--stage);min-height:220px;display:grid;place-items:center;overflow:hidden;touch-action:none;user-select:none}
+.crop>p{padding:20px;text-align:center}.crop img{display:block;max-width:100%;max-height:70vh}
+.frame{position:absolute;border:3px solid var(--lichen);border-radius:10px;box-shadow:0 0 0 2000px rgba(10,16,12,.45);cursor:move}
+.warn{background:color-mix(in srgb,var(--lichen) 22%,var(--card));border-radius:12px;padding:12px 14px;font-size:14.5px;margin:10px 0 16px}
+.res{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.res-h{display:flex;align-items:center;gap:12px;margin-bottom:10px}.res-h h3{margin:0}.res-h .la{font-style:italic;color:var(--mute);font-size:14px}
+.rk{flex:none;width:34px;height:34px;border-radius:50%;background:var(--pine);color:var(--pineInk);display:grid;place-items:center;font-weight:600}
+.pct{margin-left:auto;font-family:"Iowan Old Style",Charter,Georgia,serif;font-size:26px}
+.cmp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.cmp figure{margin:0}.cmp img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block;background:var(--soft)}
+.cmp button{border:0;padding:0;background:none;width:100%}.cmp figcaption{font-size:11.5px;color:var(--mute);margin-top:3px}
+.cmp figure:first-child img{outline:3px solid var(--lichen);outline-offset:-3px}
+@media(max-width:860px){.play,.fhead,.ind,.scan{grid-template-columns:1fr}.stage{aspect-ratio:1/1}}
 @media(max-width:600px){nav.main a{padding:8px 10px;font-size:14px}.brand{font-size:18px}table{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @keyframes pop{0%{transform:scale(.96);opacity:.4}100%{transform:none;opacity:1}}.fb{animation:pop .25s ease}
@@ -157,7 +170,7 @@ footer{padding:30px 0 40px;color:var(--mute);font-size:13.5px;border-top:1px sol
 <header class="top"><div class="wrap">
  <a class="brand" href="#jouer"><svg viewBox="0 0 40 50" fill="var(--lichen)"><use href="#fox"/></svg>Pistes & indices</a>
  <nav class="main" aria-label="Navigation">
-  <a href="#jouer" data-v="jouer">Jouer</a><a href="#fiches" data-v="fiches">Fiches</a><a href="#progres" data-v="progres">Progrès</a><a href="#methode" data-v="methode">Méthode</a>
+  <a href="#jouer" data-v="jouer">Jouer</a><a href="#scanner" data-v="scanner">Scanner</a><a href="#fiches" data-v="fiches">Fiches</a><a href="#progres" data-v="progres">Progrès</a><a href="#methode" data-v="methode">Méthode</a>
  </nav>
 </div></header>
 
@@ -204,6 +217,27 @@ footer{padding:30px 0 40px;color:var(--mute);font-size:13.5px;border-top:1px sol
    <div id="p-fb"></div>
   </div>
  </div>
+</div></section>
+
+<!-- SCANNER -->
+<section id="v-scanner" class="band hide"><div class="wrap">
+ <h1>Scanner un indice</h1>
+ <p class="note" style="margin:10px 0 18px;max-width:62ch">Photographiez l’indice, cadrez-le, répondez à quelques questions : l’application le compare à ses photos et propose les espèces les plus probables, sans réseau. Premier essai : à vérifier avec les fiches.</p>
+ <div class="scan">
+  <div>
+   <div class="row"><label class="btn" for="sc-cam">Prendre une photo</label><input id="sc-cam" type="file" accept="image/*" capture="environment" class="vh"><label class="btn ghost" for="sc-lib">Choisir une photo</label><input id="sc-lib" type="file" accept="image/*" class="vh"></div>
+   <div class="crop" id="sc-crop"><p class="note">Aucune photo pour l’instant. Cadrez serré sur l’indice, avec une seule empreinte ou une seule crotte si possible.</p></div>
+   <label class="note" for="sc-zoom" style="display:block;margin-top:10px">Taille du cadre (faites glisser le cadre pour le déplacer)</label><input type="range" id="sc-zoom" min="20" max="100" value="80" style="width:100%">
+  </div>
+  <div class="panel">
+   <div><b>Type d’indice</b><div class="chips" id="sc-type"></div></div>
+   <div id="sc-trk" class="hide"><b>Doigts visibles</b><div class="chips" id="sc-toe"></div>
+    <label for="sc-len" style="display:block;margin-top:12px"><b>Longueur de l’empreinte</b> <span class="note">(en cm, sans les griffes)</span></label><input type="text" inputmode="decimal" id="sc-len" placeholder="ex. 5,5"></div>
+   <div><label for="sc-reg"><b>Région</b></label><select id="sc-reg"></select></div>
+   <button class="btn" id="sc-go" disabled>Analyser</button><p class="note" id="sc-st" aria-live="polite" style="margin:0"></p>
+  </div>
+ </div>
+ <div id="sc-res"></div>
 </div></section>
 
 <!-- FICHES -->
@@ -507,13 +541,13 @@ function alertBox(t){$('#m-txt').textContent=t;mYes=null;$('#m-yes').classList.a
 $('#m-yes').onclick=()=>{$('#modal').classList.remove('on');if(mYes)mYes()};$('#m-no').onclick=()=>$('#modal').classList.remove('on');
 
 /* ---------- routage ---------- */
-function show(v){['jouer','partie','fiches','fiche','progres','methode'].forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));
+function show(v){['jouer','partie','scanner','fiches','fiche','progres','methode'].forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));
  const nav=v==='partie'?'jouer':v==='fiche'?'fiches':v; document.querySelectorAll('nav.main a').forEach(a=>{if(a.dataset.v===nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 function route(){const h=location.hash.slice(1)||'jouer';
  if(h.startsWith('fiche-')){stopTimer();show('fiche');renderFiche(h.slice(6));return}
  if(G&&h==='jouer'&&!G.done&&G.keep){G.keep=false;show('partie');return}
  if(G&&h!=='jouer'){stopTimer();if(!G.done)G=null}
- if(h==='fiches'){show('fiches');renderFiches()}else if(h==='progres'){show('progres');renderProgres()}else if(h==='methode')show('methode');else{G=null;show('jouer');renderGames();renderSettings()}
+ if(h==='scanner'){show('scanner');renderScanner();placeFrame()}else if(h==='fiches'){show('fiches');renderFiches()}else if(h==='progres'){show('progres');renderProgres()}else if(h==='methode')show('methode');else{G=null;show('jouer');renderGames();renderSettings()}
  window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 
@@ -533,8 +567,8 @@ function askInstall(){setup(`<svg viewBox="0 0 40 50" width="54" height="66" fil
  <p style="font-size:14.5px">Sur iPhone, l’application installée garde ses propres données : ne téléchargez pas les photos ici dans Safari.</p>
  <button class="btn ghost" id="s-skip" style="color:#fff;border-color:rgba(255,255,255,.4)">Continuer dans Safari (en ligne)</button>`);
  $('#s-skip').onclick=closeSetup}
-function askDownload(err){setup(`<svg viewBox="0 0 40 50" width="54" height="66" fill="var(--lichen)"><use href="#fox"/></svg><h1 style="margin-top:14px">Dernière étape</h1>
- <p>Téléchargez une fois les ${fmt(DATA.ph.length)} photos (${MB(TOTAL)} Mo). Ensuite, l’application fonctionne entièrement hors ligne, même en pleine forêt.</p>
+function askDownload(err){setup(`<svg viewBox="0 0 40 50" width="54" height="66" fill="var(--lichen)"><use href="#fox"/></svg><h1 style="margin-top:14px">${store.get('ready',null)?'Mise à jour : nouveau Scanner':'Dernière étape'}</h1>
+ <p>${store.get('ready',null)?'Téléchargez le module de reconnaissance d’images (environ 28 Mo) ; les photos déjà téléchargées sont conservées.':`Téléchargez une fois les ${fmt(DATA.ph.length)} photos et le module de reconnaissance (${MB(TOTAL)} Mo).`} Ensuite, l’application fonctionne entièrement hors ligne, même en pleine forêt.</p>
  ${err?`<p style="color:#ffd6d2">Le téléchargement a été interrompu. Il reprendra là où il s’est arrêté.</p>`:''}
  <div class="pbar"><i id="s-bar"></i></div><p id="s-txt" style="font-size:14.5px">Conseil : connectez-vous au Wi-Fi et gardez l’écran allumé.</p>
  <button class="btn light" id="s-go">Télécharger les photos</button>`);
@@ -546,7 +580,7 @@ async function download(){const b=$('#s-go');b.disabled=true;b.textContent='Tél
    const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(r.status);let got=0;const parts=[];
    if(r.body&&r.body.getReader){const rd=r.body.getReader();for(;;){const {done:d,value}=await rd.read();if(d)break;parts.push(value);got+=value.length;upd(done+got)}}
    else parts.push(await r.arrayBuffer());
-   await c.put(u,new Response(new Blob(parts),{headers:{'Content-Type':'application/octet-stream'}}));done+=size;upd(done)}
+   await c.put(u,new Response(new Blob(parts),{headers:{'Content-Type':/\.m?js$/.test(u)?'text/javascript':/\.wasm$/.test(u)?'application/wasm':'application/octet-stream'}}));done+=size;upd(done)}
   store.set('ready',DATA.v);$('#s-txt').textContent='Terminé ! L’application fonctionne maintenant hors ligne.';b.textContent='Commencer';b.disabled=false;b.onclick=closeSetup}
  catch(e){askDownload(true)}}
 async function boot(){if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -554,6 +588,79 @@ async function boot(){if('serviceWorker' in navigator&&(location.protocol==='htt
  if(await haveAll()){route();return}
  if(isIOS&&!standalone()){askInstall();return}
  askDownload(false)}
+/* ---------- scanner ---------- */
+const SC={img:null,url:null,cx:.5,cy:.5,sz:.8,type:'',toe:'',reg:''};
+let SESS=null,EMB=null,ESC=null;
+const TOES=[['onglons','2 onglons'],['sabot','Sabot entier'],['4','4 doigts'],['5','5 doigts'],['45','4 devant / 5 derrière'],['oiseau','Oiseau']];
+function loadScript(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
+async function cachedBuf(url){let r=null;try{if(window.caches){const c=await caches.open(CACHE);r=await c.match(url)}}catch(e){}if(!r)r=await fetch(url);if(!r.ok)throw new Error(url);return r.arrayBuffer()}
+async function ensureModel(st){if(SESS)return;
+ st('Chargement du moteur de calcul…');if(!window.ort)await loadScript('ia/ort.wasm.min.js');
+ ort.env.wasm.numThreads=1;ort.env.wasm.wasmPaths=new URL('ia/',location.href).href;
+ st('Chargement du modèle de reconnaissance…');SESS=await ort.InferenceSession.create(await cachedBuf('ia/model.onnx'),{executionProviders:['wasm']});
+ st('Chargement de la base de comparaison…');const eb=await cachedBuf('ia/emb.bin');ESC=new Float32Array(eb,0,SCAN.n);EMB=new Int8Array(eb,SCAN.n*4,SCAN.n*SCAN.dim)}
+function renderScanner(){
+ $('#sc-type').innerHTML=[['','Je ne sais pas'],...Object.entries(TYPES).map(([k,t])=>[k,t.l])].map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${SC.type===k}">${esc(l)}</button>`).join('');
+ $('#sc-toe').innerHTML=[['','Je ne sais pas'],...TOES].map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${SC.toe===k}">${esc(l)}</button>`).join('');
+ $('#sc-trk').classList.toggle('hide',SC.type!=='T');
+ if(!$('#sc-reg').options.length)$('#sc-reg').innerHTML='<option value="">Je ne sais pas / hors de France</option>'+SCAN.regNames.map((n,i)=>`<option value="${i}">${esc(n)}</option>`).join('');
+ $('#sc-go').disabled=!SC.img}
+$('#sc-type').onclick=e=>{const b=e.target.closest('.chip');if(b){SC.type=b.dataset.k;renderScanner()}};
+$('#sc-toe').onclick=e=>{const b=e.target.closest('.chip');if(b){SC.toe=b.dataset.k;renderScanner()}};
+$('#sc-reg').onchange=e=>{SC.reg=e.target.value};
+function pick(e){const f=e.target.files&&e.target.files[0];if(!f)return;if(SC.url)URL.revokeObjectURL(SC.url);SC.url=URL.createObjectURL(f);
+ const im=new Image();im.onload=()=>{SC.img=im;SC.cx=.5;SC.cy=.5;SC.sz=.8;$('#sc-zoom').value=80;$('#sc-crop').innerHTML='';const v=im.cloneNode();v.alt='Votre photo';v.draggable=false;$('#sc-crop').append(v);const fr=document.createElement('div');fr.className='frame';$('#sc-crop').append(fr);v.onload=placeFrame;placeFrame();$('#sc-res').innerHTML='';renderScanner()};im.src=SC.url;e.target.value=''}
+$('#sc-cam').onchange=pick;$('#sc-lib').onchange=pick;
+function geom(){const v=$('#sc-crop img');if(!v||!SC.img)return null;const W=v.clientWidth,H=v.clientHeight,s=Math.min(W,H)*SC.sz;return{W,H,s}}
+function placeFrame(){const g=geom();if(!g)return;const f=$('#sc-crop .frame');SC.cx=Math.min(Math.max(SC.cx,g.s/2/g.W),1-g.s/2/g.W);SC.cy=Math.min(Math.max(SC.cy,g.s/2/g.H),1-g.s/2/g.H);
+ f.style.cssText=`width:${g.s}px;height:${g.s}px;left:${SC.cx*g.W-g.s/2}px;top:${SC.cy*g.H-g.s/2}px`}
+$('#sc-zoom').oninput=e=>{SC.sz=e.target.value/100;placeFrame()};
+addEventListener('resize',()=>{if(!$('#v-scanner').classList.contains('hide'))placeFrame()});
+{let drag=null;const box=$('#sc-crop');
+ box.addEventListener('pointerdown',e=>{if(!SC.img)return;drag={x:e.clientX,y:e.clientY,cx:SC.cx,cy:SC.cy};box.setPointerCapture(e.pointerId)});
+ box.addEventListener('pointermove',e=>{if(!drag)return;const g=geom();SC.cx=drag.cx+(e.clientX-drag.x)/g.W;SC.cy=drag.cy+(e.clientY-drag.y)/g.H;placeFrame()});
+ box.addEventListener('pointerup',()=>drag=null);box.addEventListener('pointercancel',()=>drag=null)}
+function cropCanvas(size){const im=SC.img,nw=im.naturalWidth,nh=im.naturalHeight,s=Math.min(nw,nh)*SC.sz;
+ const x=Math.min(Math.max(SC.cx*nw-s/2,0),nw-s),y=Math.min(Math.max(SC.cy*nh-s/2,0),nh-s);
+ const c=document.createElement('canvas');c.width=c.height=size;const g=c.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(im,x,y,s,s,0,0,size,size);return c}
+async function embedCanvas(c){const d=c.getContext('2d').getImageData(0,0,224,224).data,N=50176,f=new Float32Array(3*N),m=[.485,.456,.406],sd=[.229,.224,.225];
+ for(let i=0;i<N;i++)for(let k=0;k<3;k++)f[k*N+i]=(d[i*4+k]/255-m[k])/sd[k];
+ const out=await SESS.run({[SESS.inputNames[0]]:new ort.Tensor('float32',f,[1,3,224,224])});const v=out[SESS.outputNames[0]].data;let n=0;for(let i=0;i<v.length;i++)n+=v[i]*v[i];n=Math.sqrt(n)||1;return Float32Array.from(v,x=>x/n)}
+function sizePrior(a,len){if(!len||!a.size)return[1,null];const[lo,hi]=a.size;const ok=lo*.75<=len&&len<=hi*1.3;return[ok?1:.15,ok?`taille compatible (${fs(lo)}–${fs(hi)} cm)`:`taille peu compatible (${fs(lo)}–${fs(hi)} cm attendus)`]}
+function rank(q){const n=SCAN.n,d=SCAN.dim,sims=new Float32Array(n);
+ for(let i=0;i<n;i++){let s=0;const o=i*d;for(let k=0;k<d;k++)s+=EMB[o+k]*q[k];sims[i]=s*ESC[i]}
+ const ord=Array.from(sims.keys()).sort((a,b)=>sims[b]-sims[a]);
+ const tv={};ord.slice(0,25).forEach(i=>{const t=DATA.ph[i][1];tv[t]=(tv[t]||0)+1});const tg=Object.entries(tv).sort((a,b)=>b[1]-a[1]);
+ const T=SC.type,per={};
+ for(const i of ord){const r=DATA.ph[i];if(T&&r[1]!==T)continue;const sid=DATA.sp[r[0]];const L=per[sid]||(per[sid]=[]);if(L.length<3)L.push(i)}
+ const len=parseFloat(String($('#sc-len').value||'').replace(',','.'))||0,reg=SC.reg;
+ const res=Object.entries(per).map(([sid,L])=>{const sim=L.reduce((a,i)=>a+sims[i],0)/L.length;const a=SCAN.attrs[sid]||{};let p=1;const why=[];
+  const toe=SC.toe;if(toe&&(T==='T'||!T)&&a.toes&&a.toes.length){if(a.toes.includes(toe))why.push('doigts compatibles');else{p*=.05;why.push('doigts incompatibles')}}
+  if(T==='T'){const[sp,w]=sizePrior(a,len);p*=sp;if(w)why.push(w)}
+  if(reg!==''){const rr=SCAN.reg[sid]||{};const any=Object.keys(rr).length;if(rr[reg])why.push('observée dans votre région');else{p*=any?.15:.6;why.push(any?'pas d’observation dans votre région':'répartition mal connue')}}
+  return{sid,sim,L,score:Math.exp(14*sim)*p,why}}).sort((a,b)=>b.score-a.score);
+ const top=res.slice(0,5),tot=res.slice(0,12).reduce((a,r)=>a+r.score,0)||1;top.forEach(r=>r.pct=Math.round(100*r.score/tot));
+ return{top,tg,simMax:top.length?Math.max(...top.map(r=>r.sim)):0}}
+$('#sc-go').onclick=async()=>{const st=t=>$('#sc-st').textContent=t,b=$('#sc-go');b.disabled=true;
+ try{await ensureModel(st);st('Analyse de la photo…');await new Promise(r=>setTimeout(r,30));
+  const c=cropCanvas(224);const q=await embedCanvas(c);const R=rank(q);st('');showResults(R,cropCanvas(320).toDataURL('image/jpeg',.85))}
+ catch(e){st('Le module de reconnaissance n’a pas pu se charger. Ouvrez l’application en Wi-Fi pour terminer son téléchargement.');console.error(e)}
+ b.disabled=false}
+const SIMW=s=>s>.75?'forte':s>.6?'moyenne':'faible';
+async function showResults(R,mine){const box=$('#sc-res');
+ const tgTxt=R.tg.slice(0,2).map(([t,n])=>`${TYPES[t].l} (${Math.round(n*4)} %)`).join(', ');
+ box.innerHTML=`<h2 style="margin:28px 0 6px">Résultats probables</h2>
+ <p class="note" style="margin:0 0 6px">${SC.type?'':`Type d’indice reconnu : ${esc(tgTxt)}. Indiquez-le pour affiner. `}Les pourcentages comparent les espèces entre elles ; ils ne garantissent rien.</p>
+ <div class="warn">Outil d’aide, à vérifier avec la fiche. Sur nos tests, la bonne espèce figure dans les 3 premières propositions dans environ 35 % des cas avec la photo seule, et environ 64 % pour une empreinte quand on indique les doigts et la longueur.</div>
+ ${R.top.map((r,k)=>{const s=BY[r.sid];return `<article class="res"><div class="res-h"><span class="rk">${k+1}</span><div><h3>${esc(s.fr)}</h3><div class="la">${esc(s.la)}</div></div><b class="pct">${r.pct} %</b></div>
+  <div class="bar"><i style="width:${r.pct}%"></i></div>
+  <p class="note" style="margin:8px 0">Ressemblance visuelle ${SIMW(r.sim)}${r.why.length?' · '+r.why.map(esc).join(' · '):''}</p>
+  <div class="cmp"><figure><img src="${mine}" alt="Votre photo"><figcaption>Votre photo</figcaption></figure>${r.L.map((i,j)=>`<figure><button data-i="${i}"><img data-ph="${i}" alt="Photo proche"></button><figcaption>${esc(TYPES[DATA.ph[i][1]].l)}</figcaption></figure>`).join('')}</div>
+  <a class="btn ghost" href="#fiche-${s.id}" style="margin-top:10px">Voir la fiche et les critères</a></article>`}).join('')}`;
+ for(const im of box.querySelectorAll('img[data-ph]'))photoURL(+im.dataset.ph).then(u=>im.src=u).catch(()=>{});
+ box.onclick=e=>{const b=e.target.closest('button[data-i]');if(b){const i=+b.dataset.i,r=DATA.ph[i];lightbox(b.querySelector('img').src,`${r[6]||''} · ${r[7]||''}`,'https://www.inaturalist.org/observations/'+r[5])}};
+ box.scrollIntoView({behavior:'smooth',block:'start'})}
+
 boot();
 }
 </script>
