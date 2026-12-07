@@ -233,6 +233,9 @@ footer{padding:30px 0 40px;color:var(--mute);font-size:13.5px;border-top:1px sol
    <div><b>Type d’indice</b><div class="chips" id="sc-type"></div></div>
    <div id="sc-trk" class="hide"><b>Doigts visibles</b><div class="chips" id="sc-toe"></div>
     <label for="sc-len" style="display:block;margin-top:12px"><b>Longueur de l’empreinte</b> <span class="note">(en cm, sans les griffes)</span></label><input type="text" inputmode="decimal" id="sc-len" placeholder="ex. 5,5"></div>
+   <div id="sc-sct" class="hide"><b>Forme</b><div class="chips" id="sc-shape"></div>
+    <b style="display:block;margin-top:12px">Contenu visible</b> <span class="note">(plusieurs choix possibles)</span><div class="chips" id="sc-cont"></div>
+    <label for="sc-dia" style="display:block;margin-top:12px"><b>Diamètre de la crotte</b> <span class="note">(en cm, au plus large ; plus fiable que la longueur)</span></label><input type="text" inputmode="decimal" id="sc-dia" placeholder="ex. 1,2"></div>
    <div><label for="sc-reg"><b>Région</b></label><select id="sc-reg"></select></div>
    <button class="btn" id="sc-go" disabled>Analyser</button><p class="note" id="sc-st" aria-live="polite" style="margin:0"></p>
   </div>
@@ -284,7 +287,14 @@ footer{padding:30px 0 40px;color:var(--mute);font-size:13.5px;border-top:1px sol
  <ul><li><strong>Musaraignes à dents rouges</strong> (Sorex, Neomys) : pointes des dents pigmentées de rouge ; 5 petites dents unicuspides supérieures chez Sorex, 4 chez Neomys.</li><li><strong>Musaraignes à dents blanches</strong> (crocidures) : dents entièrement blanches ; 3 unicuspides (4 chez le pachyure étrusque).</li><li><strong>Campagnols</strong> : molaires à prismes triangulaires en zigzag, sans racines (sauf campagnol roussâtre adulte). Le campagnol agreste a une boucle de plus sur la 2e molaire supérieure que le campagnol des champs.</li><li><strong>Mulots, souris, rats</strong> : molaires à tubercules arrondis en rangées ; encoche sur les incisives supérieures chez la souris.</li><li><strong>Loirs, lérot, muscardin</strong> : molaires plates à crêtes transversales.</li></ul>
  <h2>7. Mues de serpents</h2>
  <ul><li>Regardez d’abord la <strong>tête</strong> : grandes plaques chez les couleuvres ; petites écailles chez la vipère aspic, trois grandes plaques centrales chez la péliade.</li><li>Les <strong>écailles dorsales</strong> : carénées (une arête) chez les Natrix et les vipères, lisses chez les autres couleuvres, creusées d’un sillon chez la couleuvre de Montpellier.</li><li>Comptez les <strong>rangs d’écailles</strong> au milieu du corps : 19 (couleuvre helvétique, verte et jaune, coronelle lisse), 21 (vipérine, coronelle girondine, aspic, péliade), 23 (Esculape), environ 27 (couleuvre à échelons).</li><li>La <strong>plaque anale</strong> : entière chez les vipères, divisée chez les couleuvres.</li></ul>
+ <h2>8. Crottes : la clé en trois questions</h2>
+ <ul><li><strong>Diamètre</strong> (au plus large, plus fiable que la longueur) : moins de 0,8 cm (micromammifères, petits mustélidés, lapin, chevreuil) ou plus de 0,8 cm.</li><li><strong>Forme</strong> : grains de riz (micromammifères) ; billes ou petites crottes agglomérées (ongulés, lièvres, lapin) ; torsadée et effilée (renard, mustélidés) ; repliée en fer à cheval (martre, genette) ; cornichon cannelé (ragondin) ; masse gluante (loutre) ; bouse (blaireau, vache).</li><li><strong>Contenu et lieu</strong> : poils et os (carnivores), fruits (fouine, martre, renard, blaireau), écailles (loutre), chitine brillante (hérisson) ; déposée en évidence (marquage), dans des pots (blaireau) ou en crottier (genette, fouine au grenier, lapin).</li><li>Les fèces de carnivores sont très variables : on dit souvent « Martes sp. » plutôt que fouine ou martre. Seuls quelques cas sont sûrs : épreinte de loutre, pots de blaireau, crottier de genette.</li><li>Ne jamais toucher ni sentir de près à mains nues ; photographier avec un objet pour l’échelle.</li></ul>
+ <h2>9. Crânes de carnivores</h2>
+ <ul><li><strong>Félidés</strong> : crâne rond, 28 dents (lynx, plus de 11 cm) ou 30 dents (chats, moins de 10 cm).</li><li><strong>42 dents</strong> : canidés (et ours, plus de 26 cm). Renard : dépression concave sur le processus post-orbitaire, profil « voiture de course ». Chien viverrin : lobe sous la mandibule.</li><li><strong>40 dents</strong> : raton laveur (bulles tympaniques hautes et rondes) ou genette (bulle à 2 loges, crâne très étroit).</li><li><strong>Mustélidés</strong> (34 à 38 dents), selon la longueur condylobasale : plus de 9,5 cm blaireau ou loutre ; 7,5–9,5 cm martre ou fouine ; 5,5–7,5 cm putois ou visons ; moins de 5,5 cm belette ou hermine (limite 4,2 cm).</li></ul>
+ <h2>10. Poils de carnivores (à l’œil nu)</h2>
+ <ul><li>Brun uniforme sans bandes : martre ou fouine (plus de 3 cm, indistinguables), hermine (14 mm), belette (8 mm).</li><li>En dégradé : putois (45 mm), visons (25 mm) ; ondulé et très long (jusqu’à 11 cm) : ours.</li><li>Clair aux deux bouts avec une bande sombre : blaireau (6–9 cm, épais, pointe fendue) ou loutre (moins de 3 cm).</li><li>Une ou deux bandes sombres, plus de 3 cm : chat forestier ou lynx ; brun avec bande rousse ou blanche : genette ; tricolore (base brune, milieu jaune, pointe sombre) : renard ; 4 bandes alternées : raton laveur.</li><li>Une identification sûre demande le microscope (coupe, médulla, cuticule).</li></ul>
  <h2>Sources et fiabilité</h2>
+ <p>Mise à jour de décembre 2026 d’après : F. Chiche (fiches sur les empreintes, fèces, crânes, poils et cartes d’identité des petits carnivores) ; FNE-AURA (clé des crottes) ; FRAPNA, C. Gilles 2018 (fèces des mammifères de Rhône-Alpes) ; SFEPM 2023 (Guide pratique pour l’étude des Petits Mammifères terrestres, nomenclature TAXREF v16) ; clé « en main » des micromammifères de France (2012) ; C. Rolland, CORA 2008 (clé des crânes de micromammifères) ; fiches CPN ; MOOC Grands carnivores ; tableaux des listes rouges et de la réglementation. Les photos de ces documents ne sont pas reprises.</p>
  <p>Les fiches sont rédigées à partir des ouvrages de référence sur les traces et indices (Bang & Dahlström, <em>Guide des traces d’animaux</em>, Delachaux et Niestlé ; Chazel, <em>Traces et indices des animaux sauvages</em> ; SFEPM, <em>Atlas des mammifères de France</em>) et des pages espèces de l’INPN (MNHN) et de l’OFB ; les effectifs de loup, d’ours et l’aire du lynx viennent des bilans 2025 de l’OFB. Les dimensions sont des ordres de grandeur : la nature du sol, l’âge et l’allure les font varier.</p>
  <p>Les photos embarquées sont des observations iNaturalist d’Europe portant l’annotation « indice de présence », de <strong>qualité recherche</strong> (identification confirmée par au moins deux personnes), sous licences Creative Commons ; l’auteur est crédité sous chaque photo. Une erreur d’identification reste possible. Les cartes montrent les observations iNaturalist en France (animal ou indice) par mailles d’environ 15 km : elles reflètent aussi l’effort d’observation.</p>
 </div></section>
@@ -298,7 +308,7 @@ footer{padding:30px 0 40px;color:var(--mute);font-size:13.5px;border-top:1px sol
 <div class="setup hide" id="setup"><div id="setup-in"></div></div>
 <script src="data.js"></script>
 <script>
-for(const s of SPECIES){const e=EXTRA[s.id];if(e)Object.assign(s,e)}SPECIES.push(...SPECIES2);for(const s of SPECIES){s.alias=s.alias||[];s.gen=s.gen||[]}
+for(const s of SPECIES){const e=EXTRA[s.id];if(e)Object.assign(s,e)}SPECIES.push(...SPECIES2,...SPECIES3);for(const s of SPECIES){const e=EXTRA2[s.id];if(e)Object.assign(s,e);if(GITE[s.id])s.gite=GITE[s.id]}for(const s of SPECIES){s.alias=s.alias||[];s.gen=s.gen||[]}
 </script>
 <script>
 {
@@ -322,7 +332,8 @@ const save=()=>{store.set('set',SET);store.set('stats',STATS);store.set('conf',C
 
 const CACHE='pi-data-v1';
 const BYSP={};DATA.ph.forEach((r,i)=>{const sid=DATA.sp[r[0]];(BYSP[sid]||(BYSP[sid]=[])).push(i)});
-function photosOf(sid,types=SET.t,fr=SET.r==='fr'){return (BYSP[sid]||[]).filter(i=>{const r=DATA.ph[i];return types.includes(r[1])&&(!fr||r[9])})}
+const BAD=new Set(store.get('bad',[]));
+function photosOf(sid,types=SET.t,fr=SET.r==='fr'){return (BYSP[sid]||[]).filter(i=>{const r=DATA.ph[i];return types.includes(r[1])&&(!fr||r[9])&&!BAD.has(r[5])})}
 function nType(sid,t){return (BYSP[sid]||[]).filter(i=>DATA.ph[i][1]===t).length}
 function availEU(sp,types=SET.t){return photosOf(sp.id,types).length}
 function eligible(){return SPECIES.filter(s=>SET.g.includes(s.g)&&availEU(s)>=3)}
@@ -414,8 +425,8 @@ function matchFree(v){const sp=G.cur.sp,x=norm(v);if(!x)return 0;
  const gens=[...sp.gen,sp.la.split(' ')[0]].map(norm);if(gens.some(c=>fuzzy(c,x)))return .5;
  return 0}
 const fs=n=>String(n).replace('.',',');
-const TF={T:['emp','voie'],S:['fec'],C:['repas','autres'],B:['crane','repas'],M:['mue'],H:['autres'],F:['autres'],E:['autres']};
-const FL={emp:'Empreinte',voie:'Voie',fec:'Fèces / pelotes',repas:'Reliefs de repas et constructions',autres:'Autres indices',crane:'Crâne et os',mue:'Mue'};
+const TF={T:['emp','voie'],S:['fec'],C:['gite','repas','autres'],B:['crane','repas'],M:['mue'],H:['autres'],F:['autres'],E:['autres']};
+const FL={gite:'Terrier, gîte, nid',emp:'Empreinte',voie:'Voie',fec:'Fèces / pelotes',repas:'Reliefs de repas et constructions',autres:'Autres indices',crane:'Crâne et os',mue:'Mue'};
 const has=v=>v&&v!=='—';
 function typeKey(o){const a=(o.annotations||[]).find(a=>a.controlled_attribute_id===22&&V2T[a.controlled_value_id]);return a?V2T[a.controlled_value_id]:null}
 function crit(s,k){const f=(TF[k]||['emp','fec','repas','autres']).filter(f=>has(s[f]));return f.map(f=>`<p style="margin:4px 0 0"><b>${FL[f]} :</b> ${esc(s[f])}</p>`).join('')}
@@ -424,6 +435,7 @@ function explain(sp,o,given,pts){const k=typeKey(o);let h=`<div style="margin-to
  const g=given&&BY[given];
  if(pts<1&&g&&g.id!==sp.id){h+=`<div style="margin-top:12px"><b>Et pourquoi pas ${esc(g.fr)} ?</b>${crit(g,k)||`<p style="margin:4px 0 0">${esc(g.conf||'')}</p>`}</div>`}
  if(pts<1&&has(sp.conf))h+=`<p style="margin:12px 0 0"><b>Confusions classiques :</b> ${esc(sp.conf)}</p>`;
+ if(sp.src)h+=`<p class="note" style="margin:10px 0 0">Sources : ${esc(sp.src)}</p>`;
  return h}
 function answer(given,typed){if(!G||G.answered)return;G.answered=true;stopTimer();const {sp,o}=G.cur;
  let pts=given===sp.id?1:0;if(G.mode==='libre'&&typed!=null)pts=typed?matchFree(typed):0;
@@ -439,9 +451,10 @@ function answer(given,typed){if(!G||G.answered)return;G.answered=true;stopTimer(
  const ex=G.mode==='chrono'?'':explain(sp,o,given,pts);
  $('#p-fb').innerHTML=`<div class="fb ${ok?'ok':pts?'half':'ko'}"><div class="note" style="font-weight:600;color:var(${ok?'--ok':pts?'--half':'--ko'})">${msg}</div><h3>${esc(sp.fr)}</h3><div class="la">${esc(sp.la)} · ${esc(signType(o))}</div>
   <div class="ex">${ex}</div>
-  <div class="meta">${where}<br>${esc(p.attribution||'')} · <a href="${esc(o.uri)}" target="_blank" rel="noopener">observation iNaturalist</a> · <a href="#fiche-${sp.id}" id="tofiche">fiche espèce</a></div></div>
+  <div class="meta">${where}<br>${esc(p.attribution||'')} · <a href="${esc(o.uri)}" target="_blank" rel="noopener">observation iNaturalist</a> · <a href="#fiche-${sp.id}" id="tofiche">fiche espèce</a><br><button class="chip" id="rep" style="margin-top:8px">Photo hors sujet ? Ne plus la proposer</button></div></div>
   ${G.mode==='chrono'?'':`<div class="row" style="margin-top:12px"><button class="btn" id="nx">${over?'Voir le résultat':'Photo suivante'}</button><span class="note">ou touche Entrée</span></div>`}`;
  $('#tofiche').onclick=()=>{G.keep=true};
+ $('#rep').onclick=()=>{BAD.add(o.id);store.set('bad',[...BAD]);$('#rep').outerHTML='<span class="note">Merci : cette photo ne vous sera plus proposée.</span>'};
  if(G.mode!=='chrono')$('#nx').onclick=()=>over?finish():next();
  hud();save();
  if(G.mode==='chrono')setTimeout(()=>{if(G&&G.mode==='chrono')G.time>0?next():finish()},ok?650:1500)}
@@ -470,7 +483,8 @@ $('#f-q').oninput=renderFiches;
 const SECT=[
  {f:['emp','voie'],t:'Empreintes et voies',ty:['T'],d:'Empreintes et voies photographiées sur le terrain.'},
  {f:['fec'],t:'Fèces, crottes et pelotes',ty:['S'],d:'Crottes et pelotes photographiées sur le terrain.'},
- {f:['repas'],t:'Reliefs de repas, terriers, nids et constructions',ty:['C'],d:'Terriers, nids, rongés et autres constructions.'},
+ {f:['gite'],t:'Terriers, gîtes et nids',ty:['C'],d:'Terriers, nids, gîtes et constructions.'},
+ {f:['repas'],t:'Reliefs de repas et constructions',ty:['C'],d:'Reliefs de repas, rongés et autres constructions.'},
  {f:['crane'],t:'Os, crânes et carcasses',ty:['B'],d:'Os, crânes, restes de cadavres ou de proies.'},
  {f:['mue'],t:'Mues',ty:['M'],d:'Mues (exuvies).'},
  {f:['autres'],t:'Autres indices : poils, plumes, œufs…',ty:['H','F','E'],d:'Poils, plumes, œufs et coquilles.'}
@@ -478,7 +492,7 @@ const SECT=[
 const SUB={emp:'Empreinte',voie:'Voie et allures'};
 function renderFiche(id){const s=BY[id];if(!s){location.hash='#fiches';return}const c={};for(const k of Object.keys(TYPES))c[k]=nType(id,k);const sp=DATA.spp[id];
  const tot=Object.keys(TYPES).reduce((a,t)=>a+(c[t]||0),0);
- const secs=SECT.map((x,i)=>({...x,i,txt:x.f.filter(f=>has(s[f])),n:x.ty.reduce((a,t)=>a+(c[t]||0),0)})).filter(x=>x.txt.length||x.n>=1);
+ const secs=SECT.map((x,i)=>({...x,i,txt:x.f.filter(f=>has(s[f])),n:(x.f[0]==='repas'&&has(s.gite))?0:x.ty.reduce((a,t)=>a+(c[t]||0),0)})).filter(x=>x.txt.length||x.n>=1);
  $('#fiche').innerHTML=`<a href="#fiches" class="note">← Toutes les fiches</a>
  <div class="fhead" style="margin-top:12px"><div><div class="ph">${sp?`<img data-spp="${id}" alt="${esc(s.fr)}">`:''}</div><div class="cap">${sp?esc(sp[3])+' · iNaturalist':''}</div></div>
  <div><span class="pill">${esc(GROUPS[s.g])} · ${esc(s.fam)}</span><h1 style="margin-top:12px">${esc(s.fr)}</h1><p style="margin:6px 0 0;font-style:italic;font-size:19px;color:var(--mute)">${esc(s.la)}</p>
@@ -494,6 +508,7 @@ function renderFiche(id){const s=BY[id];if(!s){location.hash='#fiches';return}co
    <p class="note" style="margin-top:10px">${x.n?`${fmt(x.n)} photo${x.n>1?'s':''} disponible${x.n>1?'s':''}`:'Pas de photo de ce type dans l’application.'}</p></div>
    ${x.n?`<div class="ind-p"><div class="strip" id="st-${x.i}"><p class="note">Chargement des photos…</p></div><button class="btn ghost" data-more="${x.i}" style="margin-top:8px">Autres photos</button></div>`:''}</article>`).join('')}
  ${has(s.conf)?`<article class="ind"><div class="ind-t"><h3>Confusions possibles</h3><p>${esc(s.conf)}</p>${(s.sos||[]).length?`<p style="margin-top:10px">${s.sos.filter(i=>BY[i]).map(i=>`<a class="chip" style="display:inline-block;text-decoration:none;margin:0 6px 6px 0" href="#fiche-${i}">${esc(BY[i].fr)}</a>`).join('')}</p>`:''}</div></article>`:''}
+ ${s.src?`<p class="note" style="margin:4px 0 0">Sources de cette fiche : ${esc(s.src)}.</p>`:''}
  <h2 style="margin:40px 0 6px">Carte des observations en France</h2><p class="note" style="margin:0 0 12px">Observations iNaturalist (animal ou indice) par mailles d’environ 15 km, sur fond des régions et départements. Une zone vide peut aussi être une zone peu prospectée : complétez avec le texte de répartition.</p>
  <div class="mapbox"><div id="map"></div><div class="legend"><b style="background:#fec44f"></b>1 obs. <b style="background:#fe9929"></b>2–4 <b style="background:#d95f0e"></b>5–19 <b style="background:#8c2d04"></b>20 et +</div><p class="note" id="map-msg"></p></div>`;
  $('#f-train').onclick=()=>trainOn(s);
@@ -567,8 +582,8 @@ function askInstall(){setup(`<svg viewBox="0 0 40 50" width="54" height="66" fil
  <p style="font-size:14.5px">Sur iPhone, l’application installée garde ses propres données : ne téléchargez pas les photos ici dans Safari.</p>
  <button class="btn ghost" id="s-skip" style="color:#fff;border-color:rgba(255,255,255,.4)">Continuer dans Safari (en ligne)</button>`);
  $('#s-skip').onclick=closeSetup}
-function askDownload(err){setup(`<svg viewBox="0 0 40 50" width="54" height="66" fill="var(--lichen)"><use href="#fox"/></svg><h1 style="margin-top:14px">${store.get('ready',null)?'Mise à jour : nouveau Scanner':'Dernière étape'}</h1>
- <p>${store.get('ready',null)?'Téléchargez le module de reconnaissance d’images (environ 28 Mo) ; les photos déjà téléchargées sont conservées.':`Téléchargez une fois les ${fmt(DATA.ph.length)} photos et le module de reconnaissance (${MB(TOTAL)} Mo).`} Ensuite, l’application fonctionne entièrement hors ligne, même en pleine forêt.</p>
+function askDownload(err){setup(`<svg viewBox="0 0 40 50" width="54" height="66" fill="var(--lichen)"><use href="#fox"/></svg><h1 style="margin-top:14px">${store.get('ready',null)?'Mise à jour disponible':'Dernière étape'}</h1>
+ <p>${store.get('ready',null)?'Téléchargez les compléments de la mise à jour (nouvelles fiches, Scanner) ; seuls les fichiers manquants sont téléchargés, vos photos sont conservées.':`Téléchargez une fois les ${fmt(DATA.ph.length)} photos et le module de reconnaissance (${MB(TOTAL)} Mo).`} Ensuite, l’application fonctionne entièrement hors ligne, même en pleine forêt.</p>
  ${err?`<p style="color:#ffd6d2">Le téléchargement a été interrompu. Il reprendra là où il s’est arrêté.</p>`:''}
  <div class="pbar"><i id="s-bar"></i></div><p id="s-txt" style="font-size:14.5px">Conseil : connectez-vous au Wi-Fi et gardez l’écran allumé.</p>
  <button class="btn light" id="s-go">Télécharger les photos</button>`);
@@ -589,7 +604,9 @@ async function boot(){if('serviceWorker' in navigator&&(location.protocol==='htt
  if(isIOS&&!standalone()){askInstall();return}
  askDownload(false)}
 /* ---------- scanner ---------- */
-const SC={img:null,url:null,cx:.5,cy:.5,sz:.8,type:'',toe:'',reg:''};
+const SC={img:null,url:null,cx:.5,cy:.5,sz:.8,type:'',toe:'',reg:'',shape:'',cont:[]};
+const SHAPES=[['riz','Grains de riz (< 1 cm)'],['billes','Billes rondes ou ovales'],['agglo','Petites crottes agglomérées'],['cyl','Cylindre, boudin'],['tors','Torsadée, effilée'],['fer','Repliée en fer à cheval'],['corn','Cornichon cannelé'],['masse','Masse informe, gluante, bouse'],['pelote','Pelote (boulette de poils et os)']];
+const CONTS=[['poils','Poils, os, plumes'],['fruits','Fruits, graines, noyaux'],['insectes','Insectes (débris brillants)'],['poisson','Écailles, arêtes, écrevisses'],['vege','Végétaux fibreux']];
 let SESS=null,EMB=null,ESC=null;
 const TOES=[['onglons','2 onglons'],['sabot','Sabot entier'],['4','4 doigts'],['5','5 doigts'],['45','4 devant / 5 derrière'],['oiseau','Oiseau']];
 function loadScript(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
@@ -602,12 +619,16 @@ async function ensureModel(st){if(SESS)return;
 function renderScanner(){
  $('#sc-type').innerHTML=[['','Je ne sais pas'],...Object.entries(TYPES).map(([k,t])=>[k,t.l])].map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${SC.type===k}">${esc(l)}</button>`).join('');
  $('#sc-toe').innerHTML=[['','Je ne sais pas'],...TOES].map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${SC.toe===k}">${esc(l)}</button>`).join('');
- $('#sc-trk').classList.toggle('hide',SC.type!=='T');
+ $('#sc-trk').classList.toggle('hide',SC.type!=='T');$('#sc-sct').classList.toggle('hide',SC.type!=='S');
+ $('#sc-shape').innerHTML=[['','Je ne sais pas'],...SHAPES].map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${SC.shape===k}">${esc(l)}</button>`).join('');
+ $('#sc-cont').innerHTML=CONTS.map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${SC.cont.includes(k)}">${esc(l)}</button>`).join('');
  if(!$('#sc-reg').options.length)$('#sc-reg').innerHTML='<option value="">Je ne sais pas / hors de France</option>'+SCAN.regNames.map((n,i)=>`<option value="${i}">${esc(n)}</option>`).join('');
  $('#sc-go').disabled=!SC.img}
 $('#sc-type').onclick=e=>{const b=e.target.closest('.chip');if(b){SC.type=b.dataset.k;renderScanner()}};
 $('#sc-toe').onclick=e=>{const b=e.target.closest('.chip');if(b){SC.toe=b.dataset.k;renderScanner()}};
 $('#sc-reg').onchange=e=>{SC.reg=e.target.value};
+$('#sc-shape').onclick=e=>{const b=e.target.closest('.chip');if(b){SC.shape=b.dataset.k;renderScanner()}};
+$('#sc-cont').onclick=e=>{const b=e.target.closest('.chip');if(b){const k=b.dataset.k;SC.cont=SC.cont.includes(k)?SC.cont.filter(x=>x!==k):[...SC.cont,k];renderScanner()}};
 function pick(e){const f=e.target.files&&e.target.files[0];if(!f)return;if(SC.url)URL.revokeObjectURL(SC.url);SC.url=URL.createObjectURL(f);
  const im=new Image();im.onload=()=>{SC.img=im;SC.cx=.5;SC.cy=.5;SC.sz=.8;$('#sc-zoom').value=80;$('#sc-crop').innerHTML='';const v=im.cloneNode();v.alt='Votre photo';v.draggable=false;$('#sc-crop').append(v);const fr=document.createElement('div');fr.className='frame';$('#sc-crop').append(fr);v.onload=placeFrame;placeFrame();$('#sc-res').innerHTML='';renderScanner()};im.src=SC.url;e.target.value=''}
 $('#sc-cam').onchange=pick;$('#sc-lib').onchange=pick;
@@ -637,6 +658,12 @@ function rank(q){const n=SCAN.n,d=SCAN.dim,sims=new Float32Array(n);
  const res=Object.entries(per).map(([sid,L])=>{const sim=L.reduce((a,i)=>a+sims[i],0)/L.length;const a=SCAN.attrs[sid]||{};let p=1;const why=[];
   const toe=SC.toe;if(toe&&(T==='T'||!T)&&a.toes&&a.toes.length){if(a.toes.includes(toe))why.push('doigts compatibles');else{p*=.05;why.push('doigts incompatibles')}}
   if(T==='T'){const[sp,w]=sizePrior(a,len);p*=sp;if(w)why.push(w)}
+  if(T==='S'){const sc=(typeof SCAT!=='undefined'&&SCAT[sid])||null,dia=parseFloat(String($('#sc-dia').value||'').replace(',','.'))||0;
+   if(sc){const[[lo,hi],shp,cts]=sc;
+    if(dia){if(dia>=lo*.7&&dia<=hi*1.4)why.push(`diamètre compatible (${fs(lo)}–${fs(hi)} cm)`);else{p*=.15;why.push(`diamètre attendu ${fs(lo)}–${fs(hi)} cm`)}}
+    if(SC.shape&&shp.length){if(shp.includes(SC.shape))why.push('forme typique');else{p*=.25;why.push('forme inhabituelle')}}
+    for(const c of SC.cont)if(cts.length){if(cts.includes(c))why.push('contenu typique');else{p*=.5;why.push('contenu inhabituel')}}}
+   else p*=.2}
   if(reg!==''){const rr=SCAN.reg[sid]||{};const any=Object.keys(rr).length;if(rr[reg])why.push('observée dans votre région');else{p*=any?.15:.6;why.push(any?'pas d’observation dans votre région':'répartition mal connue')}}
   return{sid,sim,L,score:Math.exp(14*sim)*p,why}}).sort((a,b)=>b.score-a.score);
  const top=res.slice(0,5),tot=res.slice(0,12).reduce((a,r)=>a+r.score,0)||1;top.forEach(r=>r.pct=Math.round(100*r.score/tot));
