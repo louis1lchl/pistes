@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Conifères de France</title>
+<meta name="claude:search" content="Application d'entraînement à l'identification des conifères de France : fiches espèces avec carte de répartition, critères d'identification, clé de détermination interactive et paires d'espèces à ne pas confondre. Trois jeux (Qui suis-je, Duel, Vrai ou faux) et des rappels de cours. Style carnet de terrain forestier, vert sapin et rouge d'arille.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Conifères">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1d4a37">
+<style>
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Public Sans";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/public-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Public Sans";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/public-sans-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Public Sans";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/public-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Public Sans";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/public-sans-latin-800-normal.woff2) format("woff2")}
+</style>
+<style>
+/* VOICE: carnet de terrain d'un forestier, précis et calme.
+   IDEA: une planche d'herbier / un cahier de détermination qu'on feuillette.
+   PICTURE: une lisière de silhouettes de conifères dessinées, puis cartes de France par espèce.
+   COLOUR+TYPE: vert sapin profond dominant, bleu glauque de galbule en soutien, rouge d'arille d'if en accent ; Instrument Serif + Public Sans.
+   LAYOUT: bandeau, onglets, grille de fiches ; panneau de fiche plein écran ; jeux en une colonne. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f5ef,#0f1612);--card:light-dark(#fff,#17211b);--ink:light-dark(#16221b,#e6ece6);--mute:light-dark(#5b6a60,#9fb0a5);--pine:light-dark(#1d4a37,#7fc29f);--pinebg:light-dark(#1d4a37,#143326);--glauc:light-dark(#4f7385,#8fb3c4);--red:light-dark(#b3122b,#ff6b7d);--line:light-dark(#d6ddd3,#2a372f);--soft:light-dark(#e4ebe1,#1d2a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+i,.sci{font-style:italic}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--glauc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--pinebg);color:#eef4ee;position:relative;overflow:hidden;padding-top:env(safe-area-inset-top)}
+.hd{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding-top:28px}
+header h1{font-size:clamp(40px,6vw,64px)}
+header p{margin:6px 0 0;max-width:60ch;color:#c9dbcf}
+.forest{display:block;width:100%;height:clamp(110px,16vw,170px);margin-top:10px}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;border:0;background:none;padding:14px 14px 12px;min-height:48px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:var(--pine);border-color:var(--red)}
+</style>
+<header>
+ <div class="wrap hd">
+  <h1>Conifères de France</h1>
+  <p>Fiches espèces vérifiées, clé de détermination, paires à ne pas confondre et trois jeux pour s'entraîner. 20 indigènes et 8 introduits courants.</p>
+ </div>
+ <svg class="forest" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4a37" stop-opacity="0"/><stop offset="1" stop-color="#0d261b"/></linearGradient>
+   <g id="sap"><path d="M0-120 L22-80 L12-80 L32-48 L18-48 L40-14 L-40-14 L-18-48 L-32-48 L-12-80 L-22-80Z"/><rect x="-4" y="-14" width="8" height="14"/></g>
+   <g id="pin"><path d="M-5 0 L-3-70 L3-70 L5 0Z"/><path d="M-50-82 Q-30-108 0-104 Q34-110 52-84 Q30-70 0-76 Q-28-68-50-82Z"/></g>
+   <g id="cyp"><path d="M0-130 Q14-90 12-40 Q10-10 4 0 L-4 0 Q-10-10-12-40 Q-14-90 0-130Z"/></g>
+   <g id="mel"><path d="M0-110 L26-20 L-26-20Z" opacity=".75"/><rect x="-3" y="-22" width="6" height="22"/></g>
+  </defs>
+  <rect width="1200" height="170" fill="url(#sky)"/>
+  <g fill="#2f6b50" opacity=".55">
+   <use href="#sap" x="60" y="170" transform="scale(1)"/><use href="#sap" x="190" y="170"/><use href="#mel" x="300" y="170"/><use href="#sap" x="420" y="170"/><use href="#cyp" x="520" y="170"/><use href="#sap" x="640" y="170"/><use href="#mel" x="760" y="170"/><use href="#sap" x="880" y="170"/><use href="#cyp" x="990" y="170"/><use href="#sap" x="1110" y="170"/>
+  </g>
+  <g fill="#0b2318">
+   <use href="#pin" x="120" y="170"/><use href="#sap" x="250" y="172"/><use href="#cyp" x="360" y="172"/><use href="#pin" x="480" y="170"/><use href="#sap" x="590" y="172"/><use href="#mel" x="700" y="172"/><use href="#pin" x="830" y="170"/><use href="#sap" x="950" y="172"/><use href="#cyp" x="1050" y="172"/><use href="#sap" x="1160" y="172"/>
+  </g>
+  <circle cx="352" cy="96" r="4" fill="#b3122b"/><circle cx="360" cy="104" r="3.5" fill="#b3122b"/>
+ </svg>
+</header>
+<nav><div class="wrap tabs" role="tablist" id="tabs"></div></nav>
+
+<style>
+main{padding:28px 0 calc(64px + env(safe-area-inset-bottom))}
+.view{display:none}.view.on{display:block}
+.view>.wrap>h2{font-size:clamp(32px,4vw,44px);margin-bottom:6px}
+.lead{color:var(--mute);max-width:70ch;margin:0 0 18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.bar input{flex:1 1 220px;font-size:16px;padding:10px 14px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px}
+.chip.on{background:var(--pine);color:var(--card);border-color:var(--pine)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.sp{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:84px}
+.sp:hover{border-color:var(--pine)}
+.sp b{display:block;font-size:17px;line-height:1.2}
+.sp span{font-size:14px;color:var(--mute)}
+.ico{width:52px;height:52px;border-radius:10px;background:var(--soft);color:var(--pine)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--soft);color:var(--pine);margin:2px 4px 2px 0}
+.tag.int{color:var(--glauc)}.tag.prot{color:var(--red)}
+.sec{margin-top:34px}.sec h3{font-size:28px;margin-bottom:10px}
+</style>
+<main>
+<section class="view" id="v-fiches"><div class="wrap">
+ <h2>Fiches espèces</h2>
+ <p class="lead">Touchez une espèce pour ouvrir sa fiche complète : répartition, caractères, test de terrain et confusions possibles.</p>
+ <div class="bar"><input id="q" type="search" placeholder="Rechercher (nom, latin, milieu…)" aria-label="Rechercher une espèce"></div>
+ <div class="bar" id="filt"></div>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.key{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px);max-width:820px}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;font-size:14px;color:var(--mute)}
+.crumbs button{border:0;background:var(--soft);border-radius:6px;padding:4px 10px;min-height:32px}
+.key h3{font-size:30px;margin-bottom:14px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:14px 16px;margin-bottom:10px;min-height:52px}
+.opt:hover{border-color:var(--pine)}
+.opt small{display:block;color:var(--mute);font-size:14px}
+.res{border-left:4px solid var(--red);padding:6px 0 6px 14px}
+.btn{border:0;background:var(--pine);color:var(--card);border-radius:10px;padding:10px 18px;min-height:44px;font-weight:600}
+.btn.ghost{background:var(--soft);color:var(--pine)}
+</style>
+<section class="view" id="v-cle"><div class="wrap">
+ <h2>Clé de détermination</h2>
+ <p class="lead">Répondez question par question, rameau en main. Regardez plusieurs rameaux et ramassez des cônes au sol avant de conclure.</p>
+ <div class="key" id="key"></div>
+</div></section>
+
+<style>
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.pair{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.pair h3{font-size:24px;padding:14px 16px 4px}
+.pair p{margin:0 16px 10px;color:var(--mute);font-size:15px}
+.pair table{width:100%;border-collapse:collapse;font-size:15px}
+.pair th{background:var(--soft);text-align:left;padding:8px 10px;font-size:14px}
+.pair td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+.pair td:first-child{font-weight:600;color:var(--pine);width:24%}
+@media(max-width:600px){.pair table{font-size:14px}.pair td:first-child{width:28%}}
+</style>
+<section class="view" id="v-conf"><div class="wrap">
+ <h2>Ne pas confondre</h2>
+ <p class="lead">Les paires qui piègent le plus souvent, avec plusieurs arguments chacune. Un seul critère ne suffit jamais : cherchez-en au moins deux concordants.</p>
+ <div class="pairs" id="pairs"></div>
+</div></section>
+
+<style>
+.games{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,30px);max-width:820px}
+.score{display:flex;justify-content:space-between;gap:10px;font-weight:600;color:var(--mute);margin-bottom:12px;flex-wrap:wrap}
+.score b{color:var(--pine);font-size:20px}
+.clue{border-left:3px solid var(--glauc);padding:6px 12px;margin:0 0 10px;background:var(--soft);border-radius:0 8px 8px 0}
+.clue small{display:block;color:var(--glauc);font-weight:700;font-size:13px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:14px 0}
+.choices button{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px;min-height:52px;text-align:left}
+.choices button.ok{background:var(--pine);color:var(--card);border-color:var(--pine)}
+.choices button.ko{background:var(--red);color:#fff;border-color:var(--red)}
+.fb{padding:12px 14px;border-radius:10px;background:var(--soft);margin:10px 0}
+.big{font-family:"Instrument Serif",serif;font-size:clamp(26px,3.4vw,34px);line-height:1.15;margin:6px 0 12px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.meter{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin-bottom:14px}.meter i{display:block;height:100%;background:var(--red);transition:width .3s}
+</style>
+<section class="view" id="v-jeux"><div class="wrap">
+ <h2>Jeux</h2>
+ <p class="lead">Trois façons de réviser. Les meilleurs scores restent enregistrés sur cet appareil.</p>
+ <div class="games" id="gsel"></div>
+ <div class="stage" id="stage"></div>
+</div></section>
+
+<style>
+.fix{display:grid;gap:12px}
+.fx{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 18px}
+.fx .src{grid-column:1/-1;font-size:13px;font-weight:700;color:var(--mute)}
+.fx .no{color:var(--red)}.fx .no::before{content:"Écrit : ";font-weight:700}
+.fx .yes::before{content:"Correction : ";font-weight:700;color:var(--pine)}
+.lvl{font-size:12px;font-weight:700;padding:1px 7px;border-radius:5px;margin-left:6px;background:var(--soft)}
+@media(max-width:700px){.fx{grid-template-columns:minmax(0,1fr)}}
+.cours{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.cc h3{font-size:24px;margin-bottom:6px}.cc p{margin:0 0 6px;font-size:15px}
+</style>
+
+<section class="view" id="v-cours"><div class="wrap">
+ <h2>Rappels de cours</h2>
+ <p class="lead">Le vocabulaire et la classification utiles pour lire les fiches.</p>
+ <div class="cours" id="cours"></div>
+</div></section>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;z-index:20;background:rgba(5,15,10,.55);display:none;overflow-y:auto;padding:max(2vw,8px);padding-top:max(env(safe-area-inset-top),8px);padding-bottom:max(env(safe-area-inset-bottom),8px)}
+.ov.on{display:block}
+.panel{background:var(--bg);max-width:1100px;margin:0 auto;border-radius:18px;overflow:hidden}
+.ph{background:var(--pinebg);color:#eef4ee;padding:20px clamp(16px,3vw,30px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
+.ph h2{font-size:clamp(34px,5vw,50px)}
+.ph .sci{font-size:20px;color:#c9dbcf;font-family:"Instrument Serif",serif}
+.close{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:10px;width:44px;height:44px;font-size:24px}
+.pb{padding:clamp(16px,3vw,30px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px}
+@media(max-width:760px){.pb{grid-template-columns:minmax(0,1fr)}}
+.mapbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.mapbox svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.blk h4{margin:0 0 6px;font-size:13px;color:var(--glauc);font-weight:800}
+.blk p{margin:0 0 6px}
+.crit{width:100%;border-collapse:collapse}
+.crit td{padding:8px 0;border-top:1px solid var(--line);vertical-align:top}
+.crit td:first-child{font-weight:700;color:var(--pine);width:7.5em;padding-right:10px}
+.test{border-left:4px solid var(--red)}
+.lk{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;margin:4px 6px 0 0;min-height:40px}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="fT"><div class="panel" id="panel"></div></div>
+
+<script>
+{
+/* ---------- CARTE ---------- */
+const FR=[[2.55,51.08],[1.6,50.9],[1.6,50.2],[1.4,50.05],[0.2,49.7],[0.1,49.4],[-0.2,49.3],[-1.1,49.35],[-1.25,49.7],[-1.95,49.7],[-1.6,49.2],[-1.5,48.65],[-2.2,48.6],[-3,48.8],[-3.6,48.7],[-4.4,48.6],[-4.75,48.35],[-4.3,48.1],[-4.5,47.95],[-3.9,47.8],[-3.2,47.6],[-2.5,47.4],[-2.2,47.25],[-2,46.9],[-1.8,46.5],[-1.2,46.15],[-1.1,45.6],[-1.25,45],[-1.2,44.6],[-1.35,44],[-1.5,43.45],[-1.75,43.35],[-1.4,43.05],[-0.7,42.9],[0,42.7],[0.7,42.85],[1.4,42.6],[1.75,42.5],[2.5,42.4],[3.15,42.45],[3.05,42.8],[3.1,43.15],[3.5,43.3],[4,43.55],[4.6,43.4],[5,43.35],[5.35,43.2],[5.9,43.1],[6.4,43.15],[6.9,43.45],[7.3,43.7],[7.5,43.78],[7.6,44.15],[6.95,44.45],[6.9,45],[7.1,45.85],[6.8,46.1],[6.2,46.2],[6.1,46.45],[6.45,46.75],[6.95,47.25],[7.5,47.5],[7.6,47.6],[7.55,48.1],[7.8,48.6],[8.2,48.97],[7.6,49.1],[6.7,49.2],[6.35,49.47],[5.8,49.55],[4.9,49.8],[4.85,50.15],[4.1,49.97],[3.3,50.5],[2.6,50.8]];
+const CO=[[9.4,43],[9.55,42.6],[9.55,42.1],[9.25,41.4],[9.1,41.38],[8.6,41.7],[8.6,42.3],[8.75,42.6],[9.2,42.7],[9.35,43]];
+const P=(lo,la)=>[((lo+5.2)*6.9).toFixed(1),((51.3-la)*10).toFixed(1)];
+const poly=a=>a.map(p=>P(...p).join(',')).join(' ');
+const Z={alpN:[6.5,45.9,.75,.55,"Alpes du Nord"],alpI:[6.75,44.9,.45,.6,"Alpes internes"],alpS:[6.75,44.15,.6,.35,"Alpes du Sud, Mercantour"],prealp:[5.75,44.2,.6,.35,"Préalpes du Sud"],ventoux:[5.25,44.05,.38,.2,"Ventoux, Luberon"],jura:[6.1,46.75,.45,.45,"Jura"],vosges:[7,48.1,.3,.45,"Vosges"],vosgN:[7.6,48.85,.3,.25,"Vosges du Nord, Alsace"],pyrW:[-0.5,42.95,.8,.22,"Pyrénées occidentales"],pyrC:[0.9,42.8,.7,.22,"Pyrénées centrales"],pyrE:[2.2,42.55,.6,.2,"Pyrénées orientales"],mc:[2.9,45.35,.9,.7,"Massif central"],cev:[3.85,44.25,.45,.28,"Cévennes"],causses:[3.25,44.3,.4,.28,"Causses, gorges du Tarn"],ardeche:[4.4,44.35,.22,.18,"Gorges de l'Ardèche"],verdon:[6.3,43.78,.25,.14,"Verdon"],provence:[5.9,43.55,.8,.33,"Provence"],langue:[3.5,43.7,.75,.33,"Languedoc"],rouss:[2.75,42.7,.35,.2,"Roussillon"],maures:[6.4,43.27,.35,.14,"Maures, Estérel"],camargue:[4.55,43.5,.3,.14,"Camargue"],giens:[6.1,43.06,.16,.08,"Giens, îles d'Hyères"],atl:[-1.35,45.4,.28,1.4,"Littoral atlantique"],landes:[-0.9,44.2,.6,.6,"Landes de Gascogne"],bret:[-3.1,48.1,1,.45,"Bretagne"],norm:[-0.6,49,.9,.38,"Normandie"],lim:[1.8,45.7,.5,.4,"Limousin"],morvan:[4,47.2,.3,.3,"Morvan"],nordest:[5,48.55,1.2,.55,"Plateaux calcaires du Nord-Est"],sologne:[1.9,47.5,.5,.3,"Sologne, Centre"],bpar:[2.5,48.6,.9,.5,"Bassin parisien"],corse:[9.05,42.15,.32,.6,"Corse"],corseM:[9,42.25,.18,.35,"Montagne corse"],corseL:[9.15,42.1,.42,.75,"Littoral corse"]};
+function mapSVG(s){
+ const nat=s.z||[],pl=s.zp||[];
+ const el=(k,cl)=>{const z=Z[k];if(!z)return"";const[x,y]=P(z[0],z[1]);const ring=k=="corseL";return `<ellipse cx="${x}" cy="${y}" rx="${(z[2]*6.9).toFixed(1)}" ry="${(z[3]*10).toFixed(1)}" class="${cl}" ${ring?'fill="none" stroke-width="2.2"':''}><title>${z[4]}</title></ellipse>`};
+ const all=s.all;
+ return `<svg viewBox="0 0 102 103" role="img" aria-label="Carte schématique de répartition en France">
+ <defs><pattern id="hp" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.1" height="2.4" fill="var(--glauc)"/></pattern></defs>
+ <style>.n{fill:var(--pine);opacity:.85;stroke:var(--pine)}.p{fill:url(#hp);stroke:var(--glauc);stroke-width:.4}</style>
+ <polygon points="${poly(FR)}" fill="${all?'var(--pine)':'var(--soft)'}" opacity="${all?.35:1}" stroke="var(--mute)" stroke-width=".5" stroke-linejoin="round"/>
+ <polygon points="${poly(CO)}" fill="${all?'var(--pine)':'var(--soft)'}" opacity="${all?.35:1}" stroke="var(--mute)" stroke-width=".5"/>
+ ${pl.map(k=>el(k,"p")).join("")}${nat.map(k=>el(k,"n")).join("")}</svg>`}
+
+/* ---------- ICÔNES FEUILLAGE ---------- */
+const ICO={
+p2:'<path d="M26 44V30M26 30 Q18 18 14 8M26 30 Q34 18 38 8" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="23.5" y="28" width="5" height="7" rx="1.5" fill="currentColor"/>',
+p5:'<path d="M26 44V30M26 30Q12 20 9 10M26 30Q18 16 18 6M26 30V5M26 30Q34 16 34 6M26 30Q40 20 43 10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="23.5" y="28" width="5" height="7" rx="1.5" fill="currentColor"/>',
+iso:'<path d="M26 46V6" stroke="currentColor" stroke-width="2.4"/><g stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M26 10 14 13M26 10 38 13M26 18 13 21M26 18 39 21M26 26 13 29M26 26 39 29M26 34 14 37M26 34 38 37"/></g>',
+ros:'<path d="M6 40 46 22" stroke="currentColor" stroke-width="2.4"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M18 35l-6-14M18 35l-2-15M18 35l3-14M18 35l7-11M34 28l-6-14M34 28l-2-15M34 28l3-14M34 28l7-11"/></g>',
+p3:'<path d="M26 46V6" stroke="currentColor" stroke-width="2.4"/><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M26 14 14 8M26 14 38 8M26 14V4M26 30 14 24M26 30 38 24"/></g>',
+eca:'<path d="M26 46V6M26 20 14 10M26 28 38 16" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="2.5 1.2"/>',
+if:'<path d="M26 46V8" stroke="currentColor" stroke-width="2.4"/><g stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M26 12 15 15M26 12 37 15M26 20 14 23M26 20 38 23"/></g><circle cx="26" cy="36" r="6" fill="var(--red)"/><circle cx="26" cy="36" r="2.4" fill="var(--card)"/>'};
+const ico=k=>`<svg class="ico" viewBox="0 0 52 52" aria-hidden="true">${ICO[k]}</svg>`;
+
+/* ---------- ESPÈCES ---------- */
+const G={pin:"Pins",abi:"Sapins, épicéas, mélèzes",jun:"Genévriers, cyprès",tax:"If",int:"Introduits"};
+const S=[
+{id:"sylv",fr:"Pin sylvestre",sci:"Pinus sylvestris",fam:"Pinacées",g:"pin",ic:"p2",st:"Indigène",lr:"LC",
+ monde:"Aire la plus vaste de tous les pins : de l'Espagne et de l'Écosse jusqu'à la Sibérie orientale.",
+ fr2:"Spontané dans les Alpes, les Pyrénées, le Massif central, les Vosges, le Jura et en Corse (rare). Planté presque partout ailleurs (Sologne, Bassin parisien, Champagne).",
+ eco:"Pionnier de pleine lumière, à très large amplitude : sables, calcaires secs, tourbières, du collinéen au subalpin inférieur (jusqu'à 2 000 m environ). Colonise friches et pelouses abandonnées.",
+ etage:"Collinéen à montagnard (supraméditerranéen dans le Midi)",
+ port:"Arbre de 20 à 35 m. Jeune conique ; adulte à fût long et nu, houppier haut en plateaux irréguliers.",
+ fe:"Aiguilles par 2 dans une gaine courte, 3–7 cm, raides, souvent vrillées, vert bleuté (glauque). Persistent 2–4 ans.",
+ ra:"Bourgeons ovoïdes pointus, brun rouge, peu ou pas résineux.",
+ co:"3–7 cm, ovoïde-conique, sur court pédoncule recourbé ; gris brun terne à maturité (2ᵉ automne). Écussons plats ou peu saillants, sans crochet.",
+ ec:"Critère majeur : haut du tronc et grosses branches orangé saumon, s'exfoliant en fines lamelles papyracées ; base gris-brun en plaques épaisses.",
+ test:"Levez les yeux : base sombre et haut du tronc orangé suffisent à l'identifier de loin.",
+ n2k:"—",z:["alpN","alpI","alpS","pyrE","pyrC","mc","vosges","jura","cev","prealp"],zp:["sologne","bpar","nordest","landes"],conf:["sylv-unc","sylv-nig"]},
+{id:"pina",fr:"Pin maritime",sci:"Pinus pinaster",fam:"Pinacées",g:"pin",ic:"p2",st:"Indigène",lr:"LC",
+ monde:"Ouest du bassin méditerranéen et façade atlantique : Portugal, Espagne, sud-ouest de la France, Corse, Italie (Toscane, Sardaigne), Maroc, Algérie, Tunisie.",
+ fr2:"Indigène sur le littoral atlantique (dunes), dans les Maures et l'Estérel et en Corse. Le massif landais (près d'un million d'hectares) est une plantation des XVIIIᵉ–XIXᵉ siècles.",
+ eco:"Nettement calcifuge : sables, grès, granites, schistes. Héliophile, résiste aux embruns, favorisé par le feu.",
+ etage:"Méso-méditerranéen et littoral (jusqu'à ~1 500 m en Corse)",
+ port:"Arbre de 20–30 m, souvent penché par le vent ; houppier en dôme clairsemé, branches épaisses.",
+ fe:"Par 2, 12–25 cm : les plus longues de nos pins. Très raides, épaisses (~2 mm), piquantes, vert franc à grisâtre.",
+ ra:"Gros bourgeons fusiformes (2–4 cm), brun rouge, à écailles frangées recourbées, non résineux.",
+ co:"10–22 cm, conique allongé, sessile, souvent groupé par 2–4. Brun rouge luisant comme vernis ; écussons saillants en pyramide pointue. Restent longtemps sur l'arbre.",
+ ec:"Très épaisse, brun rouge foncé, découpée par des fissures profondes en grosses plaques rectangulaires.",
+ test:"Aiguilles longues comme une main et raides comme des allumettes ; gros cônes luisants au sol.",
+ n2k:"2180 Dunes boisées",z:["atl","maures","corse"],zp:["landes","sologne","bret"],conf:["pina-pine","hal-pina"]},
+{id:"lar",fr:"Pin laricio de Corse",sci:"Pinus nigra subsp. laricio",fam:"Pinacées",g:"pin",ic:"p2",st:"Indigène (Corse)",lr:"LC",
+ monde:"Sous-espèce de Corse et du sud de l'Italie (Calabre, Sicile sur l'Etna) : aire cyrno-calabraise, et non endémique de la seule Corse.",
+ fr2:"Corse, surtout entre 800 et 1 800 m (Aïtone, Valdu Niellu, Vizzavona, Bavella). Largement planté sur le continent (Sologne, Centre, Ouest).",
+ eco:"Montagnard corse sur granites, en futaies très hautes ; les plus vieux sujets dépassent 50 m et plusieurs siècles.",
+ etage:"Supraméditerranéen et montagnard corse",
+ port:"Arbre de 30–50 m, fût exceptionnellement droit et cylindrique ; houppier étroit et étagé.",
+ fe:"Par 2, 10–16 cm, souples et fines, vert grisâtre, souvent vrillées : feuillage « flou ».",
+ ra:"Bourgeons cylindriques pointus, très résineux, à écailles blanchâtres.",
+ co:"5–8 cm, ovoïde-conique, sessile, brun jaune clair luisant ; écussons peu saillants.",
+ ec:"Grise, en longues plaques argentées séparées par des fissures sombres.",
+ test:"Les aiguilles plient sans résister ; celles du pin noir d'Autriche piquent la paume.",
+ n2k:"9530* Pinèdes (sub-)méditerranéennes de pins noirs endémiques",z:["corseM"],zp:["sologne","bpar","bret"],conf:["lar-nig"]},
+{id:"salz",fr:"Pin de Salzmann",sci:"Pinus nigra subsp. salzmannii",fam:"Pinacées",g:"pin",ic:"p2",st:"Indigène, relictuel",lr:"Catégorie nationale à vérifier (INPN)",
+ monde:"Surtout Espagne (plus de 350 000 ha) ; limite d'aire dans le sud de la France. Populations apparentées en Afrique du Nord.",
+ fr2:"Seul pin noir indigène du continent, environ 5 000 ha : Conflent (Pyrénées-Orientales), Cévennes gardoises (Bessèges), Hérault (Saint-Guilhem-le-Désert), gorges du Tarn et de la Jonte.",
+ eco:"Dolomies et calcaires secs, crêtes rocheuses ; très résistant à la sécheresse. Menacé par les incendies et l'hybridation avec les pins noirs plantés.",
+ etage:"Supraméditerranéen",
+ port:"Arbre de 15–25 m, souvent tortueux, à cime aplatie sur les crêtes dolomitiques.",
+ fe:"Par 2, 8–12 cm, fines (~1 mm), souples, vert sombre ; plus grêles que chez les autres pins noirs.",
+ ra:"Bourgeons pointus, résineux, à écailles claires.",
+ co:"4–6 cm, petit pour un pin noir, brun jaune clair, luisant.",
+ ec:"Grise, en plaques, rougeâtre dans les fissures.",
+ test:"L'identification sûre repose sur le contexte : peuplement spontané d'âges mélangés, sur dolomie, dans une station connue.",
+ n2k:"9530* Pinèdes de pins noirs endémiques ; réseau national de conservation génétique",z:["rouss","cev","causses","langue"],zp:[],conf:["salz-nig"]},
+{id:"unc",fr:"Pin à crochets",sci:"Pinus uncinata (= P. mugo subsp. uncinata)",fam:"Pinacées",g:"pin",ic:"p2",st:"Indigène",lr:"LC",
+ monde:"Montagnes d'Europe occidentale : Pyrénées (cœur de l'aire), Alpes occidentales, Jura ; quelques massifs espagnols (Système ibérique).",
+ fr2:"Pyrénées (essence majeure du subalpin), Alpes internes et du Sud ; dans le Jura et les Vosges, cantonné aux tourbières.",
+ eco:"Subalpin, 1 500–2 400 m : froid, vent, sols squelettiques, éboulis. Forme la limite supérieure de la forêt dans les Pyrénées.",
+ etage:"Subalpin (tourbières plus bas)",
+ port:"Arbre de 10–20 m, conique, dense et sombre ; forme prostrée sur crêtes ventées.",
+ fe:"Par 2, 3–7 cm, raides, vert foncé brillant sans reflet bleu, très serrées autour du rameau (aspect de goupillon). Persistent 5–10 ans.",
+ ra:"Bourgeons cylindriques résineux, brun rouge.",
+ co:"3–6 cm, asymétrique, brun luisant. Côté lumière, écussons en pyramide saillante terminée par un crochet recourbé vers la base du cône.",
+ ec:"Gris sombre à noirâtre, en petites écailles, jamais orangée en haut du tronc.",
+ test:"Passez le doigt sur le côté bombé du cône : les crochets accrochent.",
+ n2k:"9430 Forêts à pin à crochets ; 91D0* Tourbières boisées",z:["pyrW","pyrC","pyrE","alpI","alpS","jura","vosges"],zp:["mc"],conf:["sylv-unc"]},
+{id:"cem",fr:"Pin cembro (arolle)",sci:"Pinus cembra",fam:"Pinacées",g:"pin",ic:"p5",st:"Indigène",lr:"LC",
+ monde:"Alpes et Carpates uniquement (le pin de Sibérie, espèce voisine, prend le relais plus à l'est).",
+ fr2:"Alpes internes : Haute-Savoie, Savoie (Maurienne, Tarentaise), Briançonnais, Queyras, Ubaye, Mercantour. Absent des Pyrénées à l'état spontané.",
+ eco:"Limite supérieure des forêts (1 500–2 500 m), avec le mélèze. Graines sans aile disséminées par le Cassenoix moucheté. Très longévif.",
+ etage:"Subalpin",
+ port:"Arbre de 10–25 m, dense, en colonne arrondie ; vieux sujets en candélabre.",
+ fe:"Par 5 : seul pin indigène à 5 aiguilles. 5–9 cm, raides, face externe vert foncé, faces internes bleu blanchâtre.",
+ ra:"Jeunes rameaux couverts d'un duvet roux-orangé dense, très caractéristique.",
+ co:"5–8 cm, ovoïde, dressé, violacé puis brun ; ne s'ouvre pas : décortiqué par le cassenoix et l'écureuil. Graines (arolles) grosses et sans aile.",
+ ec:"Lisse et gris argenté chez le jeune, puis gris brun finement fissurée.",
+ test:"Comptez 5 aiguilles par faisceau et frottez le rameau : duvet roux.",
+ n2k:"9420 Forêts alpines à mélèze et/ou pin cembro",z:["alpN","alpI","alpS"],zp:[],conf:["cem-strob"]},
+{id:"hal",fr:"Pin d'Alep",sci:"Pinus halepensis",fam:"Pinacées",g:"pin",ic:"p2",st:"Indigène",lr:"LC",
+ monde:"Bassin méditerranéen, surtout occidental (Espagne, Afrique du Nord) jusqu'à la Grèce et au Proche-Orient.",
+ fr2:"Provence, Languedoc, Roussillon, basse vallée du Rhône, Corse (rare). En forte expansion sur les terres abandonnées.",
+ eco:"Calcaires secs et chauds, 0–800 m. Pionnier très inflammable ; ses cônes sérotineux s'ouvrent après le feu.",
+ etage:"Méso-méditerranéen",
+ port:"Arbre de 10–20 m, tronc souvent tordu, houppier clair et irrégulier.",
+ fe:"Par 2, 6–10 cm, très fines (< 1 mm), souples, vert clair jaunâtre, en pinceaux au bout des rameaux.",
+ ra:"Rameaux fins gris clair ; bourgeons non résineux à écailles frangées réfléchies.",
+ co:"6–12 cm, brun rouge luisant, sur un pédoncule épais recourbé vers l'arrière ; reste fermé plusieurs années.",
+ ec:"Gris argenté et lisse chez le jeune, puis crevassée, rougeâtre dans les fissures.",
+ test:"Feuillage clair et léger, cônes tournés vers le tronc sur leur pédoncule.",
+ n2k:"9540 Pinèdes méditerranéennes de pins mésogéens endémiques",z:["provence","langue","rouss","ventoux"],zp:[],conf:["hal-pina","hal-pine"]},
+{id:"pine",fr:"Pin pignon (pin parasol)",sci:"Pinus pinea",fam:"Pinacées",g:"pin",ic:"p2",st:"Indigénat discuté",lr:"LC",
+ monde:"Pourtour méditerranéen ; aire naturelle incertaine, l'espèce étant cultivée pour ses graines depuis l'Antiquité.",
+ fr2:"Littoral méditerranéen (Var, Bouches-du-Rhône, Languedoc) et Corse ; beaucoup de peuplements sont d'origine humaine.",
+ eco:"Sables littoraux et sols siliceux légers, sous climat chaud.",
+ etage:"Méso- et thermo-méditerranéen, littoral",
+ port:"Adulte : cime en parasol large et plate. Jeune : boule arrondie aux aiguilles juvéniles bleutées isolées.",
+ fe:"Par 2, 10–20 cm, assez raides, vert franc.",
+ ra:"Bourgeons à écailles blanchâtres frangées, recourbées.",
+ co:"8–15 cm, globuleux, lourd, brun rouge luisant ; mûrit en 3 ans. Graines (pignons) comestibles à coque dure.",
+ ec:"Brun rouge à gris, en larges plaques allongées orangées au fond.",
+ test:"Silhouette en parasol chez l'adulte ; cône globuleux chez le jeune.",
+ n2k:"2270* Dunes avec forêts de pins",z:["provence","langue","camargue","maures","corseL"],zp:[],conf:["pina-pine","hal-pine"]},
+{id:"abi",fr:"Sapin pectiné (sapin blanc)",sci:"Abies alba",fam:"Pinacées",g:"abi",ic:"iso",st:"Indigène",lr:"LC",
+ monde:"Montagnes d'Europe centrale et méridionale : Pyrénées, Alpes, Jura, Vosges, Apennins, Carpates, Balkans.",
+ fr2:"Vosges, Jura, Alpes, Pyrénées, Massif central (Forez, Auvergne, Margeride) et Corse. Planté ailleurs (Normandie, Morvan). Seul sapin indigène de France.",
+ eco:"Essence d'ombre du montagnard (400–1 800 m) ; exige une forte humidité atmosphérique. Forme avec le hêtre la hêtraie-sapinière. Dépérissements marqués en basse altitude depuis 2018.",
+ etage:"Montagnard",
+ port:"Arbre de 30–50 m. Jeune : cône régulier. Vieux : cime aplatie en « nid de cigogne ».",
+ fe:"Isolées, plates, 1,5–3 cm, souples, non piquantes, échancrées au bout. Dessous : deux bandes blanches nettes. En peigne sur 2 rangs sur les rameaux d'ombre.",
+ ra:"Rameaux gris pubescents ; bourgeons petits, non ou peu résineux. Aiguille arrachée : cicatrice ronde et plate (ventouse), rameau lisse.",
+ co:"10–18 cm, cylindrique, dressé au sommet de la cime ; bractées dépassant et réfléchies. Se désarticule sur l'arbre : jamais de cône entier au sol.",
+ ec:"Gris clair blanchâtre, lisse longtemps avec des poches de résine.",
+ test:"Retournez un rameau : deux bandes blanches. Arrachez une aiguille : rameau lisse, cicatrice ronde.",
+ n2k:"9130/9140 Hêtraies (-sapinières) ; 9410 pour partie",z:["vosges","jura","alpN","alpS","pyrW","pyrC","pyrE","mc","corseM"],zp:["norm","morvan"],conf:["abi-tax","abi-dou","abi-pic","abi-gra"]},
+{id:"pic",fr:"Épicéa commun",sci:"Picea abies",fam:"Pinacées",g:"abi",ic:"iso",st:"Indigène",lr:"LC",
+ monde:"Europe du Nord et centrale : Scandinavie, Russie, Alpes, Carpates, Balkans.",
+ fr2:"Indigène seulement dans les Alpes, le Jura et les hautes Vosges. Planté dans le Massif central, les Pyrénées, en Bretagne et en plaine.",
+ eco:"Montagnard supérieur et subalpin, sols frais souvent acides. Redoute chaleur et sécheresse ; plantations de plaine décimées par le scolyte typographe.",
+ etage:"Montagnard supérieur à subalpin",
+ port:"Arbre de 30–50 m, cône pointu et régulier ; rameaux secondaires parfois pendants en rideau.",
+ fe:"Isolées, 1–2,5 cm, raides, piquantes, de section carrée (roulent entre les doigts), vertes sur toutes les faces, tout autour du rameau.",
+ ra:"Chaque aiguille repose sur un coussinet ligneux : rameau dénudé râpeux. Rameaux brun orangé.",
+ co:"10–16 cm, cylindrique, pendant, tombe entier ; écailles minces et souples.",
+ ec:"Brun rouge, fine, en petites écailles arrondies.",
+ test:"Serrez un rameau : ça pique. Roulez une aiguille : elle est carrée.",
+ n2k:"9410 Forêts acidophiles à Picea des étages montagnard à alpin",z:["alpN","alpI","jura","vosges"],zp:["mc","pyrE","bret","morvan"],conf:["abi-pic","pic-sit"]},
+{id:"lard",fr:"Mélèze d'Europe",sci:"Larix decidua",fam:"Pinacées",g:"abi",ic:"ros",st:"Indigène",lr:"LC",
+ monde:"Alpes, Carpates, Sudètes, Pologne.",
+ fr2:"Alpes uniquement à l'état spontané (Briançonnais, Queyras, Ubaye, Maurienne, Mercantour). Planté ailleurs.",
+ eco:"Essence de pleine lumière des Alpes internes (1 200–2 400 m), climat continental sec. Mélézins clairs et pâturés. Seul conifère indigène à feuillage caduc.",
+ etage:"Subalpin (et montagnard des Alpes internes)",
+ port:"Arbre de 25–40 m, conique, léger ; jaune d'or en octobre, nu en hiver.",
+ fe:"Molles, 2–4 cm, vert tendre, caduques, par 20–40 en rosettes sur rameaux courts ; isolées sur les pousses longues.",
+ ra:"Pousses de l'année jaunâtres à paille, glabres.",
+ co:"2–4 cm, ovoïde, dressé ; écailles arrondies, droites, appliquées.",
+ ec:"Épaisse, brun rouge, profondément fissurée en plaques ; intérieur rouge vif.",
+ test:"Rosettes souples au toucher ; en hiver, arbre nu portant ses petits cônes.",
+ n2k:"9420 Forêts alpines à mélèze et/ou pin cembro",z:["alpN","alpI","alpS"],zp:["mc","vosges"],conf:["lard-ced","lard-kae"]},
+{id:"com",fr:"Genévrier commun",sci:"Juniperus communis subsp. communis",fam:"Cupressacées",g:"jun",ic:"p3",st:"Indigène",lr:"LC",
+ monde:"Circumboréal : le conifère à la plus vaste aire mondiale (Europe, Asie, Amérique du Nord).",
+ fr2:"Toute la France métropolitaine.",
+ eco:"Héliophile : pelouses calcaires pâturées, landes acides, lisières. Régresse avec l'abandon du pâturage.",
+ etage:"Collinéen à montagnard",
+ port:"Arbuste de 1–6 m, en buisson, en fuseau ou en colonne.",
+ fe:"Aiguilles par 3 en verticilles, 1–2 cm, étalées, très piquantes. Dessus creusé d'une seule large bande blanche.",
+ ra:"Rameaux triangulaires. Espèce dioïque.",
+ co:"Galbule (« baie ») de 6–9 mm, bleu-noir pruineux ; mûr en 2 (3) ans : fruits verts et bleus sur un même pied. Odeur de gin.",
+ ec:"Brun gris, fibreuse, en longues lanières.",
+ test:"Dessus de l'aiguille : une seule bande blanche (« comm-1 »).",
+ n2k:"5130 Formations à Juniperus communis",all:true,z:[],zp:[],conf:["com-oxy","com-nana"]},
+{id:"nana",fr:"Genévrier nain",sci:"Juniperus communis subsp. nana (= J. sibirica, J. saxatilis)",fam:"Cupressacées",g:"jun",ic:"p3",st:"Indigène",lr:"LC",
+ monde:"Arctico-alpin : régions arctiques et hautes montagnes d'Europe, d'Asie et d'Amérique du Nord.",
+ fr2:"Alpes, Pyrénées, Massif central, Corse, Jura et Vosges (crêtes).",
+ eco:"Landes et rochers d'altitude, résiste au froid sous la neige, souvent avec rhododendrons et myrtilles.",
+ etage:"Subalpin et alpin (> 1 600 m)",
+ port:"Arbrisseau couché, en tapis de 30–50 cm de haut.",
+ fe:"Par 3, courtes (4–8 mm), larges, arquées et appliquées vers le rameau, peu piquantes ; une seule bande blanche.",
+ ra:"Rameaux courts et serrés. Dioïque.",
+ co:"Galbule bleu-noir pruineux, 6–8 mm.",
+ ec:"Brun rouge, en lanières.",
+ test:"Pas de port dressé, aiguilles courtes et douces au toucher, en altitude.",
+ n2k:"4060 Landes alpines et boréales",z:["alpN","alpI","alpS","pyrW","pyrC","pyrE","mc","corseM"],zp:[],conf:["com-nana","sab-nana"]},
+{id:"oxy",fr:"Genévrier cade (oxycèdre)",sci:"Juniperus oxycedrus",fam:"Cupressacées",g:"jun",ic:"p3",st:"Indigène",lr:"LC",
+ monde:"Bassin méditerranéen (la forme orientale est parfois séparée sous le nom de J. deltoides).",
+ fr2:"Région méditerranéenne et arrière-pays : Provence, Languedoc, Roussillon, Causses, basse Ardèche, Corse.",
+ eco:"Garrigues et matorrals, sur calcaire comme sur silice. Graines dispersées notamment par la fouine (zoochorie).",
+ etage:"Méso- et supraméditerranéen",
+ port:"Arbuste de 2–8 m, dense, parfois petit arbre conique.",
+ fe:"Par 3 (verticilles tristiques), 1,5–2,5 cm, raides, piquantes. Dessus : deux bandes blanches séparées par une nervure verte.",
+ ra:"Rameaux anguleux. Dioïque.",
+ co:"Galbule de 8–12 mm, brun rouge luisant à maturité (2ᵉ année), sans pruine marquée.",
+ ec:"Grise à brune, fibreuse, en lanières.",
+ test:"À la loupe : deux bandes blanches sur l'aiguille (« cad-2 »).",
+ n2k:"5210 Matorrals arborescents à Juniperus",z:["provence","langue","rouss","causses","ardeche","cev","corse","ventoux"],zp:[],conf:["com-oxy","oxy-mac"]},
+{id:"mac",fr:"Genévrier à gros fruits",sci:"Juniperus macrocarpa (= J. oxycedrus subsp. macrocarpa)",fam:"Cupressacées",g:"jun",ic:"p3",st:"Indigène, rare",lr:"À vérifier (INPN)",prot:"Protégé en Corse (arrêté régional 1986)",
+ monde:"Côtes sableuses de la Méditerranée : Espagne, Baléares, Italie, Sardaigne, Grèce, Afrique du Nord.",
+ fr2:"Surtout le littoral de Corse (quelques dunes et fonds de baies) ; très ponctuel sur le littoral provençal.",
+ eco:"Dunes et arrière-dunes ; très sensible au piétinement et à l'urbanisation du littoral.",
+ etage:"Thermo-méditerranéen littoral",
+ port:"Arbuste étalé de 1–5 m, couché et modelé par le vent.",
+ fe:"Par 3, 1,5–2,5 cm, plus larges (~2 mm) que chez le cade, piquantes, deux bandes blanches.",
+ ra:"Rameaux épais. Dioïque.",
+ co:"Galbule gros, 12–15 mm, brun rouge couvert de pruine bleuâtre.",
+ ec:"Brun gris, fibreuse.",
+ test:"Galbule de plus de 12 mm, sur dune littorale méditerranéenne.",
+ n2k:"2250* Dunes littorales à Juniperus spp.",z:["corseL","giens"],zp:[],conf:["oxy-mac"]},
+{id:"pho",fr:"Genévrier de Phénicie (genévrier rouge)",sci:"Juniperus phoenicea",fam:"Cupressacées",g:"jun",ic:"eca",st:"Indigène",lr:"LC",
+ monde:"Bassin méditerranéen occidental et Afrique du Nord : il n'est pas endémique ibéro-français.",
+ fr2:"Midi méditerranéen et ses gorges calcaires : Ardèche, Verdon, Tarn, Causses, garrigues de Provence et du Languedoc.",
+ eco:"Falaises, rochers, garrigues calcaires. Les individus rupicoles des gorges de l'Ardèche figurent parmi les plus vieux arbres de France (datations radiocarbone remontant au VIᵉ–VIIIᵉ s. av. J.-C., soit environ 2 500 ans).",
+ etage:"Méso- et supraméditerranéen",
+ port:"Arbuste ou petit arbre de 1–8 m, dense, souvent tordu et accroché aux falaises.",
+ fe:"Adultes en écailles de ~1 mm, serrées, obtuses, vert jaunâtre ; aiguilles juvéniles par 3 sur les semis.",
+ ra:"Rameaux cylindriques fins. Le plus souvent monoïque.",
+ co:"Galbule de 8–14 mm, globuleux, vert puis rouge brun luisant, mûr la 2ᵉ année.",
+ ec:"Brun rouge, fibreuse, en lanières.",
+ test:"Écailles + galbule rouge brun, à l'intérieur des terres sur rocher.",
+ n2k:"5210 Matorrals arborescents à Juniperus",z:["ardeche","verdon","causses","provence","langue","rouss","prealp"],zp:[],conf:["pho-thu","pho-tur"]},
+{id:"tur",fr:"Genévrier turbiné (du littoral)",sci:"Juniperus turbinata (= J. phoenicea subsp. turbinata)",fam:"Cupressacées",g:"jun",ic:"eca",st:"Indigène, localisé",lr:"À vérifier (INPN)",
+ monde:"Littoraux méditerranéens, Canaries, Madère, et montagnes arides d'Afrique du Nord jusqu'au Sahara.",
+ fr2:"Littoral continental (Camargue : bois des Rièges, Petite Camargue ; presqu'île de Giens) et littoral de la Corse.",
+ eco:"Dunes fixées et rochers soumis aux embruns, 0–50 m. Habitat prioritaire.",
+ etage:"Thermo-méditerranéen littoral",
+ port:"Arbuste dense de 1–6 m, souvent en fourrés.",
+ fe:"En écailles comme le Phénicie.",
+ ra:"Rameaux fins.",
+ co:"Galbule souvent ovoïde à turbiné (en toupie), rouge brun luisant.",
+ ec:"Brun rouge, fibreuse.",
+ test:"Même aspect que le Phénicie, mais en milieu littoral ; le contexte décide.",
+ n2k:"2250* Dunes littorales à Juniperus spp. ; 5210",z:["camargue","giens","corseL"],zp:[],conf:["pho-tur"]},
+{id:"thu",fr:"Genévrier thurifère",sci:"Juniperus thurifera",fam:"Cupressacées",g:"jun",ic:"eca",st:"Indigène, rare",lr:"LC (Europe) ; France à vérifier",prot:"Protection régionale (Rhône-Alpes, Midi-Pyrénées) ; vérifier les autres régions sur l'INPN",
+ monde:"Ouest méditerranéen : Espagne (cœur de l'aire), sud de la France, Alpes italiennes, Maroc, Algérie (Aurès). Aire disjointe héritée du Tertiaire.",
+ fr2:"Environ 1 000 ha en trois ensembles : Alpes du Sud (Durance, Briançonnais, Mercantour), Pyrénées centrales (Haute-Garonne, Ariège) et Corse.",
+ eco:"Versants très ensoleillés, secs et chauds, souvent pâturés. Croissance très lente.",
+ etage:"Supraméditerranéen à montagnard sec",
+ port:"Arbre de 6–15 m, colonnaire puis arrondi, souvent à troncs multiples.",
+ fe:"Écailles de 1,5–2 mm, pointues, à extrémité un peu écartée, avec une glande dorsale ; odeur résineuse agréable (« porte-encens »).",
+ ra:"Rameaux quadrangulaires. Dioïque.",
+ co:"Galbule de 7–12 mm, bleu-noir à pourpre sombre, pruineux.",
+ ec:"Brun gris, fibreuse, en lanières.",
+ test:"Froissé : odeur d'encens. Port en arbre.",
+ n2k:"9560* Forêts endémiques à Juniperus spp.",z:["alpI","alpS","pyrC","corseM"],zp:[],conf:["pho-thu","thu-sab","cup-thu"]},
+{id:"sab",fr:"Genévrier sabine",sci:"Juniperus sabina",fam:"Cupressacées",g:"jun",ic:"eca",st:"Indigène",lr:"LC",
+ monde:"Montagnes d'Europe méridionale et centrale jusqu'en Asie centrale.",
+ fr2:"Alpes (surtout internes et du Sud) et Pyrénées ; localisé.",
+ eco:"Rochers et éboulis ensoleillés, montagnard et subalpin. Plante très toxique.",
+ etage:"Montagnard et subalpin",
+ port:"Arbuste couché ou étalé de 0,5–2 m, en tapis sur les rochers.",
+ fe:"En écailles de 1–2 mm, serrées ; parfois quelques aiguilles juvéniles.",
+ ra:"Rameaux fins. Généralement dioïque.",
+ co:"Galbule de 5–7 mm, bleu-noir pruineux, sur un pédoncule recourbé vers le bas.",
+ ec:"Brun rouge, fibreuse.",
+ test:"Froissez le feuillage : odeur forte et désagréable. Ne pas mâcher.",
+ n2k:"4060 Landes alpines et boréales",z:["alpI","alpS","pyrC","pyrE"],zp:[],conf:["thu-sab","sab-nana"]},
+{id:"cup",fr:"Cyprès d'Italie (cyprès toujours vert)",sci:"Cupressus sempervirens",fam:"Cupressacées",g:"jun",ic:"eca",st:"Introduit ancien",lr:"NA",
+ monde:"Méditerranée orientale : Crète, îles égéennes, Turquie, Proche-Orient, Iran, Cyrénaïque.",
+ fr2:"Planté depuis l'Antiquité dans tout le Midi (haies brise-vent, cimetières, mas) ; se ressème localement.",
+ eco:"Climat méditerranéen, sols secs ; résistant au feu une fois adulte.",
+ etage:"Méso-méditerranéen (planté)",
+ port:"Forme cultivée en colonne étroite (« fastigiée ») de 20–30 m ; forme sauvage étalée.",
+ fe:"Écailles opposées-décussées (par 2, en croix), 0,5–1 mm, vert sombre, sans odeur marquée.",
+ ra:"Rameaux disposés dans tous les plans (pas aplatis en éventail).",
+ co:"Cône ligneux (non charnu), globuleux, 2–3 cm, à 8–14 écailles peltées en bouclier, gris brun.",
+ ec:"Gris brun, fine, en bandes fibreuses.",
+ test:"Cône dur et ligneux à écailles en bouclier : c'est un cyprès, pas un genévrier.",
+ n2k:"—",z:[],zp:["provence","langue","rouss"],conf:["cup-thu"]},
+{id:"tax",fr:"If commun",sci:"Taxus baccata",fam:"Taxacées",g:"tax",ic:"if",st:"Indigène",lr:"LC",prot:"Non protégé au niveau national ; statuts régionaux à vérifier (INPN)",
+ monde:"Europe, Afrique du Nord et Asie occidentale (Caucase, Iran).",
+ fr2:"Dispersé dans presque toute la France, surtout en montagne (Alpes, Jura, Pyrénées, Massif central, Corse) et dans les ravins de plaine.",
+ eco:"Supporte l'ombre profonde : hêtraies, sapinières, ravins, falaises, souvent sur calcaire. Caractéristique des vieilles forêts. Toute la plante est toxique sauf la chair de l'arille.",
+ etage:"Collinéen à montagnard",
+ port:"Arbre de 10–20 m ou arbuste, dense, sombre, souvent à plusieurs troncs soudés.",
+ fe:"Isolées, plates, 1–3 cm, souples, pointe aiguë non piquante. Dessus vert très foncé luisant, dessous vert jaunâtre mat, sans bandes blanches.",
+ ra:"Rameaux verts plusieurs années. Dioïque.",
+ co:"Pas de cône : graine entourée d'un arille charnu rouge vif ouvert au sommet (pieds femelles, août–octobre). L'arille est une excroissance de la base de l'ovule.",
+ ec:"Fine, brun rouge à violacée, s'exfoliant en plaques ; tronc souvent cannelé.",
+ test:"Retournez le rameau : aucune bande blanche. Ne goûtez rien : la graine est toxique.",
+ n2k:"9580* Bois méditerranéens à Taxus baccata (Corse)",z:["alpN","jura","pyrW","pyrC","mc","corseM","vosges","norm"],zp:[],conf:["abi-tax"]},
+{id:"dou",fr:"Douglas",sci:"Pseudotsuga menziesii",fam:"Pinacées",g:"int",ic:"iso",st:"Introduit (Amérique du Nord)",lr:"NA",
+ monde:"Ouest de l'Amérique du Nord : de la Colombie-Britannique à la Californie et aux Rocheuses.",
+ fr2:"Plantations du Massif central (Limousin, Morvan, Beaujolais, Livradois) et des Vosges ; l'une des principales essences résineuses de production.",
+ eco:"Sols acides profonds, pluviométrie élevée. Se régénère naturellement dans ses régions de plantation.",
+ etage:"Collinéen à montagnard (planté)",
+ port:"Arbre de 40–60 m, conique régulier ; en plantations alignées.",
+ fe:"Isolées, plates, 2–3,5 cm, souples, pointe arrondie non échancrée ; deux bandes blanchâtres peu contrastées dessous. Odeur d'agrume.",
+ ra:"Bourgeons fusiformes pointus, brun rouge luisant, non résineux (comme ceux du hêtre).",
+ co:"5–10 cm, pendant, tombe entier. Bractées à trois pointes (trident) dépassant nettement les écailles.",
+ ec:"Jeune : lisse à poches de résine. Adulte : très épaisse, liégeuse, profondément crevassée.",
+ test:"Bourgeon pointu + odeur d'agrume + cônes à trident au sol.",
+ n2k:"—",z:[],zp:["lim","morvan","mc","vosges","bret"],conf:["abi-dou"]},
+{id:"nig",fr:"Pin noir d'Autriche",sci:"Pinus nigra subsp. nigra",fam:"Pinacées",g:"int",ic:"p2",st:"Introduit (Europe centrale et Balkans)",lr:"NA",
+ monde:"Autriche, Balkans, nord et centre de l'Italie.",
+ fr2:"Introduit à partir de 1830 : plateaux calcaires du Nord-Est (Champagne, Lorraine, Bourgogne), Causses, reboisements RTM des Préalpes du Sud.",
+ eco:"Calcaires secs, sols superficiels. Son pollen menace génétiquement le pin de Salzmann.",
+ etage:"Collinéen à montagnard (planté)",
+ port:"Arbre de 20–35 m, houppier large, dense et très sombre.",
+ fe:"Par 2, 8–15 cm, raides, épaisses, piquantes, vert presque noir ; persistent 4–5 ans.",
+ ra:"Bourgeons ovoïdes pointus, gris blanchâtre, très résineux.",
+ co:"5–8 cm, ovoïde-conique, sessile, brun jaune luisant.",
+ ec:"Gris noir, en plaques séparées par des fissures profondes.",
+ test:"Aiguilles qui piquent la paume, houppier le plus sombre du paysage.",
+ n2k:"—",z:[],zp:["nordest","causses","prealp","ventoux"],conf:["lar-nig","salz-nig","sylv-nig"]},
+{id:"ced",fr:"Cèdre de l'Atlas",sci:"Cedrus atlantica",fam:"Pinacées",g:"int",ic:"ros",st:"Introduit (Maroc, Algérie)",lr:"NA",
+ monde:"Montagnes du Maroc (Rif, Moyen Atlas, Haut Atlas oriental) et d'Algérie.",
+ fr2:"Planté dès les années 1860 au Ventoux et dans le Luberon, puis dans les Préalpes du Sud et le Languedoc ; s'y ressème en véritables cédraies.",
+ eco:"Montagnard méditerranéen, calcaires ; résistant à la sécheresse.",
+ etage:"Supraméditerranéen et montagnard",
+ port:"Arbre de 25–40 m ; jeune à flèche souple retombante, adulte en larges plateaux horizontaux.",
+ fe:"1–2,5 cm, raides, piquantes, vert bleuté, en rosettes de 20–40, persistantes.",
+ ra:"Rameaux courts trapus ; pousses longues pubescentes.",
+ co:"5–8 cm, en tonnelet dressé ; se désagrège sur l'arbre.",
+ ec:"Grise, lisse puis finement crevassée en petites plaques.",
+ test:"Rosettes + aiguilles qui piquent + feuillage en hiver = cèdre.",
+ n2k:"—",z:[],zp:["ventoux","prealp","langue"],conf:["lard-ced"]},
+{id:"sit",fr:"Épicéa de Sitka",sci:"Picea sitchensis",fam:"Pinacées",g:"int",ic:"iso",st:"Introduit (Pacifique nord-américain)",lr:"NA",
+ monde:"Côte pacifique de l'Alaska au nord de la Californie.",
+ fr2:"Environ 50 000 ha, surtout en Bretagne et en Normandie, sous climat océanique.",
+ eco:"Climat humide et doux ; résiste au vent et aux embruns.",
+ etage:"Collinéen océanique (planté)",
+ port:"Arbre de 30–50 m, conique, feuillage bleu-vert argenté.",
+ fe:"Isolées, 1,5–2,5 cm, aplaties, très raides, pointe vulnérante ; dessous à deux bandes blanc bleuté.",
+ ra:"Coussinets comme l'épicéa commun ; rameaux blanchâtres à chamois.",
+ co:"5–10 cm, pendant, pâle, écailles fines gaufrées.",
+ ec:"Gris brun, en écailles minces arrondies.",
+ test:"Bien plus piquant que l'épicéa commun ; dessous blanc des aiguilles.",
+ n2k:"—",z:[],zp:["bret","norm"],conf:["pic-sit"]},
+{id:"gra",fr:"Sapin de Vancouver",sci:"Abies grandis",fam:"Pinacées",g:"int",ic:"iso",st:"Introduit (Amérique du Nord)",lr:"NA",
+ monde:"Nord-ouest de l'Amérique du Nord (Colombie-Britannique à la Californie du Nord, Idaho).",
+ fr2:"Environ 26 000 ha : Massif central, Normandie, Bretagne. Potentiel invasif sous couvert résineux.",
+ eco:"Croissance très rapide sur sols frais.",
+ etage:"Collinéen à montagnard (planté)",
+ port:"Arbre de 40–60 m, conique élancé, cime pointue.",
+ fe:"Plates, 2–5 cm, de longueurs très inégales, en peigne parfaitement plat ; deux bandes blanches dessous ; odeur d'orange.",
+ ra:"Bourgeons petits, globuleux, résineux ; cicatrice ronde.",
+ co:"5–10 cm, dressé, bractées incluses (non visibles).",
+ ec:"Grise, lisse, à poches de résine.",
+ test:"Rameau très plat, aiguilles longues et courtes alternées, odeur d'agrume.",
+ n2k:"—",z:[],zp:["mc","norm","bret"],conf:["abi-gra"]},
+{id:"kae",fr:"Mélèze du Japon",sci:"Larix kaempferi (et L. × eurolepis)",fam:"Pinacées",g:"int",ic:"ros",st:"Introduit (Japon)",lr:"NA",
+ monde:"Centre de Honshu (Japon).",
+ fr2:"Environ 13 000 ha : Bretagne, Limousin, Vosges, Auvergne.",
+ eco:"Climat humide, pousse vite ; supporte mieux le climat océanique que le mélèze d'Europe.",
+ etage:"Collinéen à montagnard (planté)",
+ port:"Arbre de 25–35 m, plus dense et plus large que le mélèze d'Europe.",
+ fe:"Caduques, 2–3,5 cm, bleu-vert, deux bandes blanchâtres dessous ; en rosettes.",
+ ra:"Pousses de l'année rouge orangé, pruineuses : visible en hiver.",
+ co:"2–3 cm, globuleux, écailles recourbées vers l'extérieur (petite rose).",
+ ec:"Brun rouge, en écailles et plaques.",
+ test:"Hiver : rameaux rouges = Japon, jaunâtres = Europe.",
+ n2k:"—",z:[],zp:["bret","lim","vosges","mc"],conf:["lard-kae"]},
+{id:"strob",fr:"Pin Weymouth",sci:"Pinus strobus",fam:"Pinacées",g:"int",ic:"p5",st:"Introduit (est de l'Amérique du Nord)",lr:"NA",
+ monde:"Est de l'Amérique du Nord (Grands Lacs, Appalaches).",
+ fr2:"Naturalisé localement dans le Nord-Est (Vosges du Nord, Alsace) et en Gascogne.",
+ eco:"Sols sableux acides ; sensible à la rouille vésiculeuse.",
+ etage:"Collinéen (planté)",
+ port:"Arbre de 25–40 m, houppier léger, branches en étages horizontaux réguliers.",
+ fe:"Par 5, 6–12 cm, très fines et souples, bleu-vert ; feuillage plumeux.",
+ ra:"Rameaux glabres (petite touffe de poils sous chaque faisceau seulement).",
+ co:"8–20 cm, étroit, arqué, pendant, souvent couvert de résine blanche ; s'ouvre et tombe.",
+ ec:"Lisse gris verdâtre chez le jeune, puis gris sombre crevassée.",
+ test:"5 aiguilles, en plaine, avec un long cône pendant.",
+ n2k:"—",z:[],zp:["vosgN","landes"],conf:["cem-strob"]}
+];
+const byId=Object.fromEntries(S.map(s=>[s.id,s]));
+
+/* ---------- PAIRES À NE PAS CONFONDRE ---------- */
+const C={
+"sylv-unc":{a:"sylv",b:"unc",t:"En montagne, entre 1 500 et 1 900 m, les deux se côtoient et s'hybrident.",r:[["Écorce","Haut du tronc orangé, en lamelles papyracées","Gris sombre partout, jamais orangée"],["Aiguilles","Vert bleuté, vrillées","Vert foncé brillant, très serrées (goupillon)"],["Cône","Écussons plats, sans crochet","Asymétrique, écussons en crochet côté lumière"],["Port","Fût nu, houppier en plateaux","Conique, dense, sombre jusqu'en bas"],["Étage","Surtout collinéen à montagnard","Subalpin, limite de la forêt"]]},
+"sylv-nig":{a:"sylv",b:"nig",t:"Deux pins à 2 aiguilles souvent plantés côte à côte en plaine.",r:[["Longueur des aiguilles","3–7 cm","8–15 cm, environ deux fois plus"],["Couleur","Vert bleuté clair","Vert presque noir"],["Écorce","Orangée en haut","Gris noir en plaques"],["Bourgeons","Brun rouge, peu résineux","Gris blanchâtre, très résineux"]]},
+"lar-nig":{a:"lar",b:"nig",t:"Deux sous-espèces du même pin noir ; le laricio est souvent planté sur le continent.",r:[["Toucher","Aiguilles souples, plient sans piquer","Raides, piquent la paume"],["Couleur","Vert grisâtre, feuillage « flou »","Vert presque noir, très dense"],["Port","Fût très droit, houppier étroit","Houppier large et massif"],["Aiguilles","Souvent vrillées, ondulées","Droites, épaisses"],["Origine","Corse et Calabre","Autriche, Balkans"]]},
+"salz-nig":{a:"salz",b:"nig",t:"Le pin noir d'Autriche planté autour des stations du pin de Salzmann s'hybride avec lui.",r:[["Aiguilles","Fines (~1 mm), souples, 8–12 cm","Épaisses, raides, 8–15 cm"],["Cône","Petit, 4–6 cm","5–8 cm"],["Peuplement","Spontané, âges mélangés, sur dolomie","Plantation équienne, souvent en lignes"],["Localisation","Conflent, Cévennes, Saint-Guilhem, Tarn-Jonte","Causses, Nord-Est, Préalpes (RTM)"]]},
+"pina-pine":{a:"pina",b:"pine",t:"Deux pins méditerranéens à longues aiguilles et gros cônes luisants.",r:[["Cône","Conique allongé 10–22 cm, sessile, en groupes","Globuleux 8–15 cm, lourd"],["Port adulte","Dôme irrégulier, clairsemé","Parasol plat caractéristique"],["Aiguilles","12–25 cm, très raides et piquantes","10–20 cm, moins épaisses"],["Graines","Petites, ailées","Pignons gros, comestibles, aile atrophiée"],["Bourgeons","Gros, fusiformes, écailles frangées","Écailles blanchâtres frangées"]]},
+"hal-pina":{a:"hal",b:"pina",t:"Côte à côte en Provence et dans les Maures.",r:[["Aiguilles","6–10 cm, très fines, souples, vert clair","12–25 cm, épaisses, raides"],["Cône","Pédoncule recourbé vers l'arrière","Sessile, souvent groupé"],["Sol","Calcaire","Silice (calcifuge)"],["Houppier","Clair, laisse passer la lumière","Plus dense, vert franc"]]},
+"hal-pine":{a:"hal",b:"pine",t:"Surtout chez les jeunes arbres, avant que le parasol ne se forme.",r:[["Cône","Ovoïde 6–12 cm, pédoncule recourbé","Globuleux et lourd"],["Aiguilles","Très fines, vert jaunâtre, 6–10 cm","Plus longues (10–20 cm), vert franc"],["Jeune plant","Aiguilles déjà par 2","Aiguilles juvéniles bleutées isolées"],["Port adulte","Irrégulier, tronc tordu","Parasol"]]},
+"cem-strob":{a:"cem",b:"strob",t:"Les deux seuls pins à 5 aiguilles que l'on rencontre en France.",r:[["Rameaux","Duvet roux dense","Glabres"],["Cône","Dressé, violacé, ne s'ouvre pas","Long (8–20 cm), pendant, s'ouvre"],["Aiguilles","Raides, 5–9 cm","Très souples, plumeuses, 6–12 cm"],["Milieu","Subalpin des Alpes internes","Plaine, plantations"],["Statut","Indigène","Introduit"]]},
+"abi-tax":{a:"abi",b:"tax",t:"Aiguilles plates isolées dans les deux cas, souvent ensemble en hêtraie-sapinière.",r:[["Dessous de l'aiguille","Deux bandes blanches nettes","Vert jaunâtre, aucune bande blanche"],["Extrémité","Échancrée","Pointue (non piquante)"],["Reproduction","Cônes dressés","Arille rouge (pieds femelles)"],["Écorce","Gris clair lisse, poches de résine","Brun rouge à violacée, en plaques"],["Port","Grand arbre droit","Souvent plusieurs troncs, dense"]]},
+"abi-dou":{a:"abi",b:"dou",t:"Le Douglas planté en montagne ressemble beaucoup à un sapin.",r:[["Bourgeon","Petit, ovoïde, obtus","Fusiforme, pointu, luisant (comme le hêtre)"],["Cône","Dressé, se désarticule sur l'arbre","Pendant, tombe entier, bractées en trident"],["Aiguille","Échancrée, bandes blanches nettes","Pointe arrondie, bandes peu contrastées"],["Odeur","Résineuse","Agrume"],["Cicatrice","Ronde, en ventouse","Légèrement ovale"]]},
+"abi-pic":{a:"abi",b:"pic",t:"Les deux grands « sapins » de Noël ; l'épicéa n'est pas un sapin.",r:[["Section de l'aiguille","Plate","Carrée, roule entre les doigts"],["Toucher","Souple, ne pique pas","Pique"],["Rameau dénudé","Lisse, cicatrices rondes","Râpeux (coussinets)"],["Cône","Dressé, jamais entier au sol","Pendant, tombe entier"],["Écorce","Gris clair","Brun rouge, en petites écailles"]]},
+"pic-sit":{a:"pic",b:"sit",t:"Deux épicéas à coussinets ; le Sitka est planté en Bretagne et Normandie.",r:[["Aiguilles","Carrées, vertes sur toutes les faces","Aplaties, dessous blanc bleuté"],["Toucher","Pique","Pique très fort (pointe vulnérante)"],["Cône","10–16 cm","5–10 cm, pâle, écailles gaufrées"],["Feuillage","Vert foncé","Bleu-vert argenté"]]},
+"abi-gra":{a:"abi",b:"gra",t:"Deux vrais sapins ; le Vancouver est planté et se ressème.",r:[["Longueur des aiguilles","Assez régulière (1,5–3 cm)","Très inégale (2–5 cm) sur un même rameau"],["Disposition","Peigne en V léger","Peigne parfaitement plat"],["Odeur","Résineuse","Orange"],["Cône","Bractées dépassantes et réfléchies","Bractées incluses"]]},
+"lard-ced":{a:"lard",b:"ced",t:"Deux arbres à aiguilles en rosettes sur rameaux courts.",r:[["Persistance","Caduques (nu en hiver)","Persistantes"],["Toucher","Molles","Raides, piquantes"],["Cône","2–4 cm, petit, reste après dissémination","5–8 cm, en tonnelet, se désagrège"],["Couleur","Vert tendre, jaune d'or en automne","Vert bleuté argenté"],["Milieu","Alpes internes","Plantations méditerranéennes (Ventoux)"]]},
+"lard-kae":{a:"lard",b:"kae",t:"Le mélèze du Japon et l'hybride sont plantés hors des Alpes.",r:[["Pousses de l'année","Jaunâtres à paille","Rouge orangé, pruineuses"],["Cône","Écailles droites, appliquées","Écailles recourbées (petite rose)"],["Aiguilles","Vert tendre","Bleu-vert, bandes blanchâtres dessous"],["Contexte","Spontané dans les Alpes","Plantations en plaine et moyenne montagne"]]},
+"com-oxy":{a:"com",b:"oxy",t:"Deux genévriers à aiguilles piquantes par 3.",r:[["Dessus de l'aiguille","Une seule large bande blanche (comm-1)","Deux bandes séparées par une nervure verte (cad-2)"],["Galbule mûr","Bleu-noir pruineux, 6–9 mm","Brun rouge luisant, 8–12 mm"],["Aire","Toute la France","Midi méditerranéen et arrière-pays"],["Odeur du galbule","Gin, résineuse","Moins aromatique"]]},
+"oxy-mac":{a:"oxy",b:"mac",t:"Le genévrier à gros fruits est parfois traité comme sous-espèce du cade.",r:[["Galbule","8–12 mm, luisant","12–15 mm, pruineux"],["Aiguilles","~1–1,5 mm de large","~2 mm de large"],["Milieu","Garrigues intérieures","Dunes littorales"],["Statut","Commun","Rare, protégé en Corse"]]},
+"com-nana":{a:"com",b:"nana",t:"Deux sous-espèces du même genévrier, séparées par l'altitude.",r:[["Port","Dressé, en buisson ou colonne","Couché, en tapis"],["Aiguilles","1–2 cm, étalées, très piquantes","4–8 mm, arquées, appliquées, peu piquantes"],["Étage","Collinéen à montagnard","Subalpin et alpin"],["Densité","Rameaux lâches","Rameaux courts très serrés"]]},
+"pho-thu":{a:"pho",b:"thu",t:"Deux genévriers à écailles des milieux secs et rocheux.",r:[["Couleur du galbule","Rouge brun luisant","Bleu-noir pruineux"],["Écailles","Obtuses, serrées","Pointues, extrémité écartée, glande dorsale"],["Port","Arbuste tordu, souvent sur falaise","Arbre colonnaire puis arrondi"],["Sexualité","Le plus souvent monoïque","Dioïque"],["Répartition","Commun dans le Midi","Rare : Alpes du Sud, Pyrénées centrales, Corse"]]},
+"thu-sab":{a:"thu",b:"sab",t:"Deux genévriers à écailles et galbules bleu-noir des montagnes sèches.",r:[["Odeur du feuillage froissé","Encens, agréable","Forte et désagréable"],["Port","Arbre de 6–15 m","Arbuste couché en tapis"],["Galbule","7–12 mm","5–7 mm, sur pédoncule recourbé"],["Toxicité","Faible","Très toxique"]]},
+"pho-tur":{a:"pho",b:"tur",t:"Autrefois une seule espèce ; aujourd'hui le turbiné est le plus souvent séparé.",r:[["Milieu","Falaises et garrigues de l'intérieur","Dunes et rochers littoraux"],["Galbule","Globuleux","Souvent ovoïde à turbiné (en toupie)"],["Habitat Natura 2000","5210","2250* (prioritaire)"],["En pratique","Le contexte écologique tranche","Idem"]]},
+"cup-thu":{a:"cup",b:"thu",t:"Deux silhouettes en colonne à feuilles écailleuses.",r:[["Fruit","Cône ligneux 2–3 cm, écailles en bouclier","Galbule charnu bleu-noir"],["Écailles","Opposées-décussées, sans glande saillante","Pointues, glande dorsale, odeur d'encens"],["Contexte","Planté (haies, cimetières)","Spontané, versants secs"],["Famille","Cupressacées, genre Cupressus","Cupressacées, genre Juniperus"]]},
+"sab-nana":{a:"sab",b:"nana",t:"Deux genévriers couchés des rochers de montagne.",r:[["Feuilles","Écailles","Aiguilles par 3"],["Odeur","Fétide","Résineuse douce"],["Galbule","Sur pédoncule recourbé vers le bas","Presque sessile"]]}
+};
+
+/* ---------- CLÉ ---------- */
+const K={
+r:{q:"Comment sont portées les feuilles ?",o:[["Aiguilles réunies par 2 ou 5 dans une petite gaine à la base","Les pins","pins"],["Aiguilles en rosettes (bouquets de 20–40) sur des rameaux courts","Mélèzes, cèdre","ros"],["Aiguilles isolées, insérées une à une sur le rameau","Sapins, épicéas, Douglas, if","iso"],["Feuilles en écailles, ou aiguilles piquantes par 3","Genévriers, cyprès","jun"]]},
+pins:{q:"Combien d'aiguilles par gaine ?",o:[["5 aiguilles","","p5"],["2 aiguilles","","p2"]]},
+p5:{q:"Rameaux et cône ?",o:[["Rameaux à duvet roux, cône dressé violacé qui ne s'ouvre pas ; haute montagne","","=cem"],["Rameaux glabres, cône long et pendant ; plaine","","=strob"]]},
+p2:{q:"Longueur des aiguilles ?",o:[["Courtes, 3–7 cm","","court"],["Plus de 7 cm","","long"]]},
+court:{q:"Écorce et cône ?",o:[["Haut du tronc orangé, cône à écussons plats","","=sylv"],["Écorce gris sombre, cône asymétrique à crochets","","=unc"]]},
+long:{q:"Forme et taille du cône ?",o:[["Globuleux et lourd, 8–15 cm ; port en parasol","","=pine"],["Conique, 10–22 cm, brun rouge vernis, sessile ; aiguilles 12–25 cm très raides","","=pina"],["Sur pédoncule recourbé vers l'arrière ; aiguilles très fines vert clair","","=hal"],["4–8 cm, sessile, brun jaune luisant (pins noirs)","","noirs"]]},
+noirs:{q:"Aiguilles et contexte ?",o:[["Raides, piquantes, vert presque noir ; souvent en plantation","","=nig"],["Souples, vert grisâtre, vrillées ; Corse ou plantation","","=lar"],["Fines (~1 mm), souples, petits cônes 4–6 cm ; dolomies du Languedoc ou des Pyrénées-Orientales","","=salz"]]},
+ros:{q:"Les aiguilles tombent-elles en hiver ?",o:[["Oui : molles, caduques","","mel"],["Non : raides, piquantes, persistantes","","=ced"]]},
+mel:{q:"Pousses de l'année et cône ?",o:[["Pousses jaunâtres, écailles du cône droites","","=lard"],["Pousses rouge orangé pruineuses, cône en petite rose","","=kae"]]},
+iso:{q:"Dessous de l'aiguille et reproduction ?",o:[["Aucune bande blanche, dessous vert jaunâtre ; arille rouge","","=tax"],["Aiguilles à section carrée ou très piquantes, sur coussinets (rameau râpeux)","Épicéas","epi"],["Aiguilles plates, bourgeon fusiforme pointu, cône pendant à bractées en trident","","=dou"],["Aiguilles plates échancrées, cicatrice ronde, cône dressé","Sapins","sap"]]},
+epi:{q:"Section et couleur ?",o:[["Carrées, vertes sur toutes les faces","","=pic"],["Aplaties, dessous blanc bleuté, très piquantes","","=sit"]]},
+sap:{q:"Longueur et disposition ?",o:[["Longueurs régulières, deux bandes blanches nettes","","=abi"],["Longueurs très inégales, peigne très plat, odeur d'orange","","=gra"]]},
+jun:{q:"Type de feuille ?",o:[["Aiguilles piquantes par 3","","j3"],["Écailles","","jec"]]},
+j3:{q:"Dessus de l'aiguille ?",o:[["Une seule bande blanche","","j1"],["Deux bandes blanches","","j2"]]},
+j1:{q:"Port ?",o:[["Dressé ; aiguilles étalées 1–2 cm","","=com"],["Couché en tapis ; aiguilles courtes arquées","","=nana"]]},
+j2:{q:"Galbule et milieu ?",o:[["8–12 mm, brun rouge luisant ; garrigues","","=oxy"],["12–15 mm, pruineux ; dunes littorales","","=mac"]]},
+jec:{q:"Le fruit ?",o:[["Cône ligneux et dur, écailles en bouclier","","=cup"],["Galbule charnu rouge brun","","jr"],["Galbule charnu bleu-noir","","jb"]]},
+jr:{q:"Milieu ?",o:[["Falaises, rochers, garrigues de l'intérieur","","=pho"],["Dunes et rochers du littoral","","=tur"]]},
+jb:{q:"Odeur du feuillage froissé et port ?",o:[["Encens ; arbre","","=thu"],["Fétide ; arbuste couché","","=sab"]]}
+};
+
+/* ---------- CORRECTIONS ---------- */
+const F=[
+["Diaporama, p. 21","Sequoia sempervirens – séquoia géant, endémique de Californie (Sierra Nevada), plus gros arbre du monde.","Sequoia sempervirens est le séquoia à feuilles d'if (séquoia toujours vert) de la côte californienne et du sud-ouest de l'Oregon : c'est l'arbre le plus haut du monde (~116 m). Le séquoia géant de la Sierra Nevada, le plus volumineux, est Sequoiadendron giganteum.","Erreur"],
+["Diaporama, p. 25","Welwitschia mirabilis : endémique du désert du Namib (Namibie, Afrique du Sud).","Le Namib et Welwitschia s'étendent de la Namibie au sud-ouest de l'Angola, pas en Afrique du Sud.","Erreur"],
+["Diaporama, p. 12","Araucariaceae : 3 genres (Araucaria, Agathis), 32 espèces.","Le troisième genre est Wollemia (pin de Wollemi, Australie) ; la famille compte environ 40 espèces.","Incomplet"],
+["Diaporama, p. 19 ; notes de cours","Genévrier de Phénicie (genévrier rouge) : endémique ibéro-française ; individu de 3 000 ans en Ardèche.","Son aire couvre l'ouest du bassin méditerranéen et l'Afrique du Nord : ce n'est pas une endémique. Les vieux sujets des falaises de l'Ardèche ont été datés au radiocarbone d'environ 2 500 ans (VIᵉ–VIIIᵉ s. av. J.-C.) ; le chiffre de 3 000 ans n'est pas établi.","Erreur"],
+["Guide de terrain","Pin laricio : endémique de Corse.","La sous-espèce laricio vit en Corse et dans le sud de l'Italie (Calabre, Etna) : aire cyrno-calabraise.","Imprécis"],
+["Notes de cours (TP pin d'Alep)","Les deux « aiguilles » sont une tige qui se divise ; l'aiguille est une tige chlorophyllienne (pseudophylle) ; la gaine est le brachyblaste.","Les aiguilles de pin sont de vraies feuilles. Elles sont portées par un rameau court (brachyblaste) très réduit ; la gaine est formée par les écailles (cataphylles) qui entourent la base de ce rameau court.","Erreur"],
+["Notes de cours","Cycas et ginkgo ont des spermatozoïdes nageurs ; conifères et angiospermes « ont gardé des caractères très anciens ».","C'est l'inverse : cycas et ginkgo ont conservé ce caractère ancestral, que conifères et angiospermes ont perdu (gamètes mâles non mobiles, apportés par le tube pollinique).","Contradiction"],
+["Notes de cours","Les cycadophytes sont présents sur tous les continents.","Ils vivent dans les régions tropicales et subtropicales d'Amérique, d'Afrique, d'Asie et d'Océanie ; ils sont absents d'Europe à l'état sauvage. Leur répartition éclatée reflète leur ancienneté.","Erreur"],
+["Notes de cours (TP Douglas)","Les écailles du cône sont des « langues » trifides.","Ce sont les bractées qui sont trifides et dépassent les écailles. L'écaille ovulifère, située à l'aisselle de la bractée, porte les 2 ovules.","Erreur"],
+["Notes de cours","Le genévrier à gros cônes pousse uniquement en Corse.","Il est surtout corse, mais existe très ponctuellement sur le littoral provençal ; ailleurs, sur les côtes méditerranéennes d'Espagne, d'Italie, de Grèce et d'Afrique du Nord.","Imprécis"],
+["Notes de cours","Tous les pins sont à 2 aiguilles, sauf le pin cembro à 5.","Vrai pour les pins indigènes de France. Mais le pin Weymouth planté a aussi 5 aiguilles, et beaucoup de pins du monde en ont 3.","Imprécis"],
+["Diaporama, p. 22","L'arille de l'if est formé par l'hypertrophie du funicule.","L'ovule des gymnospermes n'a pas de vrai funicule : l'arille est une excroissance charnue de la base de l'ovule (de l'axe qui le porte).","Imprécis"],
+["Diaporama, p. 7 ; notes","Cycadophytes : 1 ordre, 3 familles, 11 genres, 300 espèces.","Les classifications récentes retiennent 2 familles (Cycadaceae, Zamiaceae, Stangeria incluse), une dizaine de genres et environ 350 espèces.","Daté"],
+["Guide de terrain","Pin maritime : calcifuge strict.","Nettement calcifuge en France, mais quelques populations ibériques et nord-africaines tolèrent les substrats calcaires ou dolomitiques.","Nuance"],
+["Notes de cours","Genévrier sabine : une espèce commune.","Il est localisé (rochers et éboulis secs des Alpes et des Pyrénées) ; il n'est commun que dans certaines vallées internes.","Nuance"]
+];
+
+/* ---------- COURS ---------- */
+const R=[
+["Gymnospermes","Plantes à graines nues : l'ovule n'est pas enfermé dans un ovaire, donc pas de fruit. Quatre lignées actuelles : cycadophytes, ginkgophytes, conifères et gnétidées."],
+["Conifères en France","Trois familles indigènes : Pinacées (pins, sapin, épicéa, mélèze), Cupressacées (genévriers ; cyprès et séquoias plantés) et Taxacées (if)."],
+["Bois homoxylé","Bois fait d'un seul type cellulaire, les trachéides, qui assurent conduction et soutien. Le cambium bifacial produit le bois vers l'intérieur et le liber vers l'extérieur."],
+["Brachyblaste / auxiblaste","Rameau court à croissance limitée qui porte les aiguilles (pins, mélèzes, cèdres) / rameau long qui construit la charpente."],
+["Galbule","Cône femelle charnu des genévriers, appelé à tort « baie ». Il mûrit en 2 à 3 ans."],
+["Arille","Enveloppe charnue rouge de la graine de l'if ; seule partie non toxique de la plante."],
+["Bractée et écaille","Dans le cône femelle, chaque écaille ovulifère (qui porte 2 ovules chez les Pinacées) est à l'aisselle d'une bractée. Bractées visibles chez le Douglas et le sapin pectiné."],
+["Monoïque / dioïque","Monoïque : cônes mâles et femelles sur le même pied (pins, sapins). Dioïque : pieds séparés (if, la plupart des genévriers)."],
+["Étagement","Collinéen < 800 m, montagnard 800–1 600 m, subalpin 1 600–2 300 m, alpin au-delà (Alpes du Nord ; limites plus hautes au sud). Un conifère hors de son étage est souvent planté."]
+];
+
+/* ---------- UTIL ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem("conif-"+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem("conif-"+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- ONGLETS ---------- */
+const T=[["fiches","Fiches"],["cle","Clé"],["conf","Confusions"],["jeux","Jeux"],["cours","Cours"]];
+$("#tabs").innerHTML=T.map(([k,l])=>`<button role="tab" data-t="${k}" aria-selected="false">${l}</button>`).join("");
+function show(k){if(!T.some(t=>t[0]==k))k="fiches";document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id=="v-"+k));document.querySelectorAll("[data-t]").forEach(b=>b.setAttribute("aria-selected",b.dataset.t==k))}
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;location.hash=b.dataset.t});
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+
+/* ---------- FICHES ---------- */
+let filt="tous";
+const FL=[["tous","Toutes"],...Object.entries(G)];
+function renderFilt(){$("#filt").innerHTML=FL.map(([k,l])=>`<button class="chip ${filt==k?"on":""}" data-f="${k}">${l}</button>`).join("")}
+function renderGrid(){
+ const q=$("#q").value.trim().toLowerCase();
+ const L=S.filter(s=>(filt=="tous"||s.g==filt)&&(!q||[s.fr,s.sci,s.eco,s.fr2,s.etage].join(" ").toLowerCase().includes(q)));
+ $("#grid").innerHTML=L.length?L.map(s=>`<button class="sp" data-s="${s.id}">${ico(s.ic)}<div><b>${s.fr}</b><span class="sci">${s.sci}</span><br><span>${s.etage}</span></div></button>`).join(""):`<p class="lead">Aucune espèce ne correspond.</p>`}
+$("#filt").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;filt=b.dataset.f;renderFilt();renderGrid()});
+$("#q").addEventListener("input",renderGrid);
+document.addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b)openSp(b.dataset.s)});
+renderFilt();renderGrid();
+
+function openSp(id){
+ const s=byId[id];if(!s)return;
+ const leg=`<div class="legend">${s.all?'<span><i style="background:var(--pine);opacity:.5"></i>Toute la France</span>':''}${s.z.length?'<span><i style="background:var(--pine)"></i>Spontané</span>':''}${s.zp.length?'<span><i style="background:repeating-linear-gradient(45deg,var(--glauc) 0 2px,transparent 2px 4px);border:1px solid var(--glauc)"></i>Planté ou naturalisé</span>':''}</div>`;
+ const conf=s.conf.map(c=>{const p=C[c];const o=p.a==id?p.b:p.a;return `<button class="lk" data-pair="${c}">${byId[o].fr}</button>`}).join("");
+ const tags=`<span class="tag ${s.g=="int"?"int":""}">${s.st}</span><span class="tag">Liste rouge : ${s.lr}</span>${s.prot?`<span class="tag prot">${s.prot}</span>`:""}`;
+ $("#panel").innerHTML=`<div class="ph"><div><h2 id="fT">${s.fr}</h2><div class="sci">${s.sci} · ${s.fam}</div><div style="margin-top:8px">${tags}</div></div><button class="close" id="cls" aria-label="Fermer">×</button></div>
+ <div class="pb"><div>
+  <div class="mapbox">${mapSVG(s)}${leg}<p style="font-size:13px;color:var(--mute);margin:6px 0 0">Carte schématique, à l'échelle des massifs. Données fines : INPN, SILENE, OpenObs.</p></div>
+  <div class="blk" style="margin-top:14px"><h4>Répartition en France</h4><p>${s.fr2}</p></div>
+  <div class="blk"><h4>Aire mondiale</h4><p>${s.monde}</p></div>
+  <div class="blk"><h4>Étage et écologie</h4><p><b>${s.etage}.</b> ${s.eco}</p></div>
+ </div><div>
+  <div class="blk"><h4>Critères d'identification</h4><table class="crit"><tr><td>Port</td><td>${s.port}</td></tr><tr><td>Feuilles</td><td>${s.fe}</td></tr><tr><td>Rameaux, bourgeons</td><td>${s.ra}</td></tr><tr><td>${s.g=="jun"&&s.id!="cup"?"Galbule":s.id=="tax"?"Arille":"Cône"}</td><td>${s.co}</td></tr><tr><td>Écorce</td><td>${s.ec}</td></tr></table></div>
+  <div class="blk test"><h4>Test de terrain</h4><p>${s.test}</p></div>
+  <div class="blk"><h4>Ne pas confondre avec</h4>${conf}</div>
+  <div class="blk"><h4>Habitat Natura 2000</h4><p>${s.n2k}</p></div>
+ </div></div>`;
+ $("#ov").classList.add("on");document.body.style.overflow="hidden";$("#cls").focus();$("#ov").scrollTop=0}
+function closeSp(){$("#ov").classList.remove("on");document.body.style.overflow=""}
+$("#ov").addEventListener("click",e=>{if(e.target.id=="ov"||e.target.id=="cls")closeSp();const p=e.target.closest("[data-pair]");if(p){closeSp();location.hash="conf";setTimeout(()=>{const el=document.getElementById("pair-"+p.dataset.pair);if(el){el.scrollIntoView({block:"start"});el.style.outline="3px solid var(--red)";setTimeout(()=>el.style.outline="",1600)}},60)}});
+addEventListener("keydown",e=>{if(e.key=="Escape")closeSp()});
+
+/* ---------- CONFUSIONS ---------- */
+$("#pairs").innerHTML=Object.entries(C).map(([k,p])=>{const A=byId[p.a],B=byId[p.b];return `<article class="pair" id="pair-${k}"><h3>${A.fr.split(" (")[0]} <span style="color:var(--mute)">ou</span> ${B.fr.split(" (")[0]}</h3><p>${p.t}</p><table><tr><th>Critère</th><th><button class="lk" style="margin:0;min-height:32px" data-s="${A.id}">${A.fr.split(" (")[0]}</button></th><th><button class="lk" style="margin:0;min-height:32px" data-s="${B.id}">${B.fr.split(" (")[0]}</button></th></tr>${p.r.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table></article>`}).join("");
+
+/* ---------- CLÉ ---------- */
+let path=["r"];
+function renderKey(){
+ const cur=path[path.length-1];
+ const cr=`<div class="crumbs">${path.map((p,i)=>`<button data-kb="${i}">${i==0?"Départ":K[p]?.q?.slice(0,26)+"…"}</button>`).join("")}</div>`;
+ if(cur.startsWith("=")){const s=byId[cur.slice(1)];$("#key").innerHTML=cr+`<div class="res"><h3>${s.fr}</h3><p class="sci">${s.sci}</p><p><b>Vérifiez :</b> ${s.test}</p></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn" data-s="${s.id}">Ouvrir la fiche</button><button class="btn ghost" data-kb="0">Recommencer</button></div>`;return}
+ const n=K[cur];
+ $("#key").innerHTML=cr+`<h3>${n.q}</h3>`+n.o.map((o,i)=>`<button class="opt" data-ko="${i}">${o[0]}${o[1]?`<small>→ ${o[1]}</small>`:""}</button>`).join("")}
+$("#key").addEventListener("click",e=>{const o=e.target.closest("[data-ko]"),b=e.target.closest("[data-kb]");if(o){path.push(K[path[path.length-1]].o[+o.dataset.ko][2]);renderKey()}else if(b){path=path.slice(0,+b.dataset.kb+1);renderKey()}});
+renderKey();
+
+/* ---------- CORRECTIONS & COURS ---------- */
+$("#cours").innerHTML=R.map(r=>`<div class="cc"><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join("");
+
+/* ---------- JEUX ---------- */
+const GM=[["qui","Qui suis-je ?"],["duel","Duel de critères"],["vf","Vrai ou faux"]];
+let gm="qui";
+function renderGsel(){$("#gsel").innerHTML=GM.map(([k,l])=>`<button class="chip ${gm==k?"on":""}" data-g="${k}">${l} <small>· record ${store.get("best-"+k,0)}</small></button>`).join("")}
+$("#gsel").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;gm=b.dataset.g;renderGsel();start()});
+const ROUNDS=10;let st={};
+function start(){st={i:0,pts:0,max:0};gm=="qui"?quiNew():gm=="duel"?duelNew():vfNew()}
+function head(){return `<div class="score"><span>Question ${Math.min(st.i+1,ROUNDS)} / ${ROUNDS}</span><span>Score <b>${st.pts}</b></span></div><div class="meter"><i style="width:${st.i/ROUNDS*100}%"></i></div>`}
+function finish(){const k="best-"+gm,b=store.get(k,0);if(st.pts>b)store.set(k,st.pts);renderGsel();$("#stage").innerHTML=`<p class="big">Partie terminée : ${st.pts} / ${st.max} points</p><p>${st.pts>=st.max*.8?"Excellent, vous êtes prêt pour le terrain.":st.pts>=st.max*.5?"Bonne base ; relisez les fiches des espèces manquées.":"Reprenez les fiches et les confusions, puis rejouez."}</p><button class="btn" id="again">Rejouer</button>`;$("#again").onclick=start}
+function next(){st.i++;st.i>=ROUNDS?finish():(gm=="qui"?quiNew():gm=="duel"?duelNew():vfNew())}
+
+/* Qui suis-je */
+function quiNew(){
+ const s=S[Math.random()*S.length|0];
+ const same=sh(S.filter(x=>x.id!=s.id&&(x.g==s.g||x.ic==s.ic)));const oth=sh(S.filter(x=>x.id!=s.id&&!same.includes(x)));
+ const opts=sh([s,...same.slice(0,3),...oth].slice(0,4));
+ st.cur={s,opts,shown:1,done:false,clues:[["Aire mondiale",s.monde],["Étage et milieu",s.etage+". "+s.eco],["Port",s.port],[s.g=="jun"&&s.id!="cup"?"Galbule":s.id=="tax"?"Arille":"Cône",s.co],["Feuilles",s.fe]]};
+ st.max+=5;quiDraw()}
+const hide=(t,s)=>{let r=t;[s.fr.split(" (")[0],...(s.fr.match(/\(([^)]+)\)/)?[s.fr.match(/\(([^)]+)\)/)[1]]:[])].forEach(n=>{r=r.split(n).join("•••")});return r};
+function quiDraw(msg){
+ const c=st.cur;
+ $("#stage").innerHTML=head()+`<p class="big">Qui suis-je ? <span style="font-size:18px;color:var(--mute)">(${6-c.shown} pts si vous trouvez maintenant)</span></p>`+c.clues.slice(0,c.shown).map(k=>`<div class="clue"><small>${k[0]}</small>${hide(k[1],c.s)}</div>`).join("")+
+ `<div class="choices">${c.opts.map(o=>`<button data-q="${o.id}" ${c.done?"disabled":""} class="${c.done&&o.id==c.s.id?"ok":c.done&&o.id==c.pick?"ko":""}">${o.fr}</button>`).join("")}</div>`+
+ (msg?`<div class="fb">${msg}</div>`:"")+
+ `<div style="display:flex;gap:8px;flex-wrap:wrap">${!c.done&&c.shown<5?'<button class="btn ghost" id="more">Indice suivant</button>':""}${c.done?'<button class="btn" id="nx">Suivant</button><button class="btn ghost" data-s="'+c.s.id+'">Voir la fiche</button>':""}</div>`;
+ const m=$("#more");if(m)m.onclick=()=>{c.shown++;quiDraw()};const n=$("#nx");if(n)n.onclick=next;
+ $("#stage").querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{if(c.done)return;if(b.dataset.q==c.s.id){const p=6-c.shown;st.pts+=p;c.done=true;c.pick=b.dataset.q;quiDraw(`Bravo, +${p} point${p>1?"s":""}. Test de terrain : ${c.s.test}`)}else if(c.shown<5){c.shown++;b.disabled=true;b.classList.add("ko");quiDraw("Non, voici un indice de plus.")}else{c.done=true;c.pick=b.dataset.q;quiDraw(`C'était <b>${c.s.fr}</b>. ${c.s.test}`)}})}
+
+/* Duel */
+const CK=Object.keys(C);
+function duelNew(){
+ const k=CK[Math.random()*CK.length|0],p=C[k],r=p.r[Math.random()*p.r.length|0],side=Math.random()<.5?1:2;
+ const ans=side==1?p.a:p.b;st.max+=1;
+ st.cur={p,r,ans,side};
+ $("#stage").innerHTML=head()+`<p style="color:var(--mute);margin:0">${r[0]}</p><p class="big">« ${r[side]} »</p><p>À quelle espèce correspond ce critère ?</p><div class="vs choices">${[p.a,p.b].map(id=>`<button data-d="${id}">${byId[id].fr}</button>`).join("")}</div><div id="dfb"></div>`;
+ $("#stage").querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{
+  if(st.cur.done)return;st.cur.done=true;const ok=b.dataset.d==ans;if(ok)st.pts++;
+  $("#stage").querySelectorAll("[data-d]").forEach(x=>{x.disabled=true;if(x.dataset.d==ans)x.classList.add("ok");else if(x==b)x.classList.add("ko")});
+  const other=side==1?p.b:p.a;
+  $("#dfb").innerHTML=`<div class="fb">${ok?"Exact.":"Raté."} Chez <b>${byId[other].fr}</b> : ${r[side==1?2:1]}.</div><button class="btn" id="nx">Suivant</button>`;$("#nx").onclick=next})}
+
+/* Vrai ou faux */
+const VF=[
+["Le mélèze d'Europe est le seul conifère indigène de France à perdre ses aiguilles en hiver.",1,"Oui : ses aiguilles molles en rosettes jaunissent en octobre et tombent."],
+["Le sapin pectiné porte des cônes pendants que l'on ramasse entiers au sol.",0,"Ses cônes sont dressés et se désarticulent sur l'arbre ; au sol on ne trouve que des écailles."],
+["Le pin laricio est endémique de la seule Corse.",0,"La sous-espèce laricio existe aussi en Calabre et sur l'Etna : aire cyrno-calabraise."],
+["Le genévrier cade a deux bandes blanches sur le dessus de l'aiguille.",1,"« cad-2 » ; le genévrier commun n'en a qu'une."],
+["Le pin cembro a des aiguilles par 5 et des rameaux couverts d'un duvet roux.",1,"C'est le seul pin indigène à 5 aiguilles."],
+["L'if a deux bandes blanches sous ses aiguilles, comme le sapin.",0,"L'if n'a aucune bande blanche : le dessous est vert jaunâtre."],
+["Sequoia sempervirens est le séquoia géant de la Sierra Nevada.",0,"Le séquoia géant est Sequoiadendron giganteum ; Sequoia sempervirens est le séquoia côtier, le plus haut arbre du monde."],
+["Welwitschia mirabilis pousse dans le désert du Namib, en Namibie et en Angola.",1,"Elle n'existe pas en Afrique du Sud."],
+["Le genévrier de Phénicie est une endémique ibéro-française.",0,"Il occupe tout l'ouest du bassin méditerranéen et l'Afrique du Nord."],
+["Chez les pins, l'aiguille est une tige chlorophyllienne et non une feuille.",0,"L'aiguille est une vraie feuille, portée par un rameau court (brachyblaste)."],
+["L'épicéa commun est indigène dans le Massif central.",0,"Il n'est indigène que dans les Alpes, le Jura et les hautes Vosges ; ailleurs il est planté."],
+["Le Douglas a des cônes pendants dont les bractées à trois pointes dépassent les écailles.",1,"Bractées en trident : critère décisif, avec le bourgeon pointu."],
+["Le pin d'Alep a des cônes sessiles groupés par 2 à 4.",0,"Ses cônes sont portés par un pédoncule recourbé vers l'arrière ; les cônes sessiles groupés sont ceux du pin maritime."],
+["Le cèdre de l'Atlas est indigène dans le Ventoux.",0,"Il y a été planté vers 1860 et s'y ressème depuis."],
+["Le genévrier sabine dégage une odeur fétide quand on froisse son feuillage.",1,"Critère décisif face au thurifère, qui sent l'encens."],
+["Les gymnospermes produisent des fruits.",0,"Pas d'ovaire, donc pas de fruit : « baie » de genévrier et arille d'if sont de faux fruits."],
+["Le pin de Salzmann est le seul pin noir indigène de France continentale.",1,"Le laricio est corse ; le pin noir d'Autriche est introduit."],
+["Le genévrier thurifère est dioïque.",1,"Pieds mâles et femelles séparés."],
+["Le pin à crochets est l'essence de la limite supérieure de la forêt dans les Pyrénées.",1,"Il y forme les forêts subalpines jusqu'à 2 400 m environ."],
+["Le cyprès d'Italie porte des galbules charnus.",0,"Il porte des cônes ligneux globuleux à écailles en bouclier ; les galbules charnus sont propres aux genévriers."],
+["Les cycas et le ginkgo ont des spermatozoïdes nageurs, perdus par les conifères.",1,"Caractère ancestral conservé par ces deux lignées."],
+["Les Araucariaceae comptent trois genres : Araucaria, Agathis et Wollemia.",1,"Wollemia nobilis, découvert en 1994 en Australie."]
+];
+function vfNew(){
+ if(!st.q)st.q=sh(VF);const q=st.q[st.i%st.q.length];st.max+=1;st.cur={q};
+ $("#stage").innerHTML=head()+`<p class="big">${q[0]}</p><div class="vs choices"><button data-v="1">Vrai</button><button data-v="0">Faux</button></div><div id="vfb"></div>`;
+ $("#stage").querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{
+  if(st.cur.done)return;st.cur.done=true;const ok=+b.dataset.v==q[1];if(ok)st.pts++;
+  $("#stage").querySelectorAll("[data-v]").forEach(x=>{x.disabled=true;if(+x.dataset.v==q[1])x.classList.add("ok");else if(x==b)x.classList.add("ko")});
+  $("#vfb").innerHTML=`<div class="fb">${ok?"Exact.":"Raté."} ${q[2]}</div><button class="btn" id="nx">Suivant</button>`;$("#nx").onclick=()=>{if(st.i+1>=ROUNDS)st.q=null;next()}})}
+renderGsel();start();
+}
+</script>
+<script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>

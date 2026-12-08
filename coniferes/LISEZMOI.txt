@@ -1,0 +1,9 @@
+CONIFÈRES DE FRANCE — installation sur iPhone (hors ligne)
+
+1. Ouvrir dans SAFARI : https://louis1lchl.github.io/pistes/coniferes/
+2. Attendre que la page soit entièrement chargée (avec du réseau, une seule fois).
+3. Bouton Partager > « Sur l'écran d'accueil » > « Ajouter ».
+4. Ouvrir l'app une fois depuis l'icône. Ensuite elle fonctionne sans réseau (mode avion compris).
+
+Mise à jour : quand une nouvelle version est publiée, ouvrir l'app avec du réseau,
+la fermer puis la rouvrir.
