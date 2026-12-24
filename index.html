@@ -308,6 +308,64 @@ details.acc .acc-b>.maps{display:grid}details.acc .acc-b>.maps>div{padding:0;bac
 
 #f-g{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}#f-g::-webkit-scrollbar{display:none}#f-g .chip{flex:none}
 
+
+/* ===== v7 : direction artistique chaleureuse ===== */
+:root{--bg:light-dark(#f7f5ee,#0e1512);--ink:light-dark(#17201b,#e8ece6);--mute:light-dark(#5b6660,#9daaa2);
+--pine:light-dark(#183f30,#2c6a50);--pineInk:#f2f5ef;--moss:light-dark(#6f8f3a,#93b45a);--lichen:#e5c74c;
+--card:light-dark(#ffffff,#16201b);--line:light-dark(#e2e5de,#26322c);--soft:light-dark(#eef2ea,#1a2620);--stage:light-dark(#dfe7d6,#1c2b23);--playbg:light-dark(#eef3e8,#121c17)}
+h1,h2,.game b,.kcardl b,details.acc>summary .stt,.hcap h1{font-family:"Iowan Old Style",Charter,Georgia,serif;font-weight:650;letter-spacing:-.01em}
+header.top{background:var(--pine);color:var(--pineInk);border-bottom:0}
+@media(max-width:860px){header.top{background:var(--pine)}}
+.brand svg{fill:var(--lichen)}
+nav.main a[aria-current=page]{color:var(--pine)}
+@media(min-width:861px){nav.main a{color:color-mix(in srgb,var(--pineInk) 75%,transparent)}nav.main a[aria-current=page]{color:var(--lichen)}}
+@media(max-width:860px){nav.main a[aria-current=page]{color:var(--pine)}nav.main a[aria-current=page] svg{background:color-mix(in srgb,var(--lichen) 45%,transparent);border-radius:10px;padding:2px 10px;width:45px}}
+.eyebrow{color:var(--moss)}.eyebrow.light{color:var(--lichen)}
+/* bandeau photo */
+.hero.band{padding-top:14px}
+.hphoto{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/10;max-height:440px;width:100%;background:var(--pine)}
+.hphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hphoto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,25,18,0) 30%,rgba(10,25,18,.78))}
+.hcap{position:absolute;left:18px;right:18px;bottom:16px;z-index:1;color:#fff}.hcap h1{color:#fff;font-size:clamp(28px,6vw,46px);line-height:1.05;margin-top:4px}
+.hcap p{color:rgba(255,255,255,.85)!important;margin-top:6px!important}
+.hcred{position:absolute;right:10px;top:10px;z-index:1;font-size:11px;color:#fff;background:rgba(0,0,0,.35);padding:2px 8px;border-radius:999px}
+/* cartes de jeux */
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:none;border-radius:0;overflow:visible;margin-top:16px}
+@media(min-width:900px){.games{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.game{display:flex;flex-direction:column;align-items:flex-start;padding:0 0 14px;border-radius:18px;background:var(--card);overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 18px rgba(24,63,48,.08);text-align:left}
+.game::after{display:none}
+.game:hover{transform:translateY(-2px);background:var(--card)}
+.gph{width:100%;aspect-ratio:4/3;display:flex;background:var(--gc)}.gph img{flex:1;min-width:0;height:100%;object-fit:cover}.gph img+img{border-left:2px solid var(--card)}
+.game svg{grid-row:auto;width:40px;height:40px;padding:8px;border-radius:12px;background:var(--gc);color:#fff;margin:-22px 0 0 12px;position:relative;box-shadow:0 0 0 3px var(--card)}
+.game b{font-size:18px;margin:8px 12px 0}.game span{margin:4px 12px 0;font-size:13.5px;color:var(--mute)}.game i{margin:6px 12px 0;font-style:normal;font-size:12px;font-weight:600;color:var(--gc)}
+fieldset{box-shadow:0 1px 2px rgba(0,0,0,.04)}
+legend{color:var(--moss);font-weight:600}
+.chip[aria-pressed=true]{background:var(--pine);color:var(--pineInk)}
+/* fiches */
+.txh{color:var(--pine)}.txf{color:var(--moss);font-weight:600}
+.card .ph{width:60px;height:60px;border-radius:12px}
+details.acc{box-shadow:0 1px 2px rgba(0,0,0,.05)}
+details.acc>summary{display:flex;align-items:center;gap:12px;padding:10px 44px 10px 10px}
+.sth{flex:none;width:52px;height:52px;border-radius:12px;overflow:hidden;background:var(--soft);display:grid;place-items:center;font-size:24px}
+.sth img{width:100%;height:100%;object-fit:cover}
+.stt{font-size:18px}
+details.acc[open]>summary{border-bottom:1px solid var(--line);margin-bottom:12px}
+.fnav button{background:var(--card)}
+.fnav button:hover{background:var(--soft)}
+.idsum .krows span,.kpath .kh{color:var(--moss)}
+/* clés */
+.kgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:900px){.kgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kcardl{display:flex;flex-direction:column;background:var(--card);border-radius:18px;overflow:hidden;text-decoration:none;padding-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 18px rgba(24,63,48,.08)}
+.kth{aspect-ratio:4/3;background:color-mix(in srgb,var(--gc) 14%,var(--card));display:grid;place-items:center;overflow:hidden;color:var(--ink)}
+.kth svg{width:100%;height:100%}.kth img{width:100%;height:100%;object-fit:cover}
+.kcardl b{margin:10px 12px 0;font-size:16.5px;line-height:1.2}.kcardl span{margin:3px 12px 0;font-size:13px;color:var(--gc);font-weight:600}
+.kopt{box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.kfig{background:light-dark(#f4f1e6,#1c2620)}
+.kpath li::before{background:var(--pine)}
+.btn{background:var(--pine);color:var(--pineInk)}
+.btn.ghost{background:var(--soft);color:var(--pine)}
 </style>
 </head>
 <body>
@@ -329,8 +387,7 @@ details.acc .acc-b>.maps{display:grid}details.acc .acc-b>.maps>div{padding:0;bac
  <div class="hero band">
   <svg class="trail" id="trail" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
   <div class="wrap">
-   <h1>Jouer</h1>
-   <p id="nbsp"></p>
+   <div class="hphoto"><img id="hero-img" alt=""><div class="hcap"><span class="eyebrow light">Écologie et pistage</span><h1>À qui appartient cette trace&nbsp;?</h1><p id="nbsp"></p></div><span class="hcred" id="hero-cred"></span></div>
    <div class="games" id="games"></div>
   </div>
  </div>
@@ -534,7 +591,11 @@ const GAMES=[
  {id:'sosies',n:'Duel de sosies',d:'Fouine ou martre ? Lièvre ou lapin ? Deux espèces voisines, à vous de trancher.',k:'Affûter l’œil',ic:'<circle cx="12" cy="17" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="22" cy="17" r="8" fill="currentColor" opacity=".55"/>'},
  {id:'eco',n:'Écologie des espèces',d:'Rythme d’activité, hibernation, période de pic, habitat, mode de vie, répartition : retrouvez l’espèce ou sa biologie.',k:'Connaître l’animal derrière l’indice',ic:'<path d="M17 30V14M17 20c-6 0-10-4-10-11 7 0 10 4 10 11zm0-3c5 0 9-3 9-9-6 0-9 3-9 9z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>'}
 ];
-function renderGames(){$('#games').innerHTML=GAMES.map(g=>`<button class="game" data-g="${g.id}"><svg viewBox="0 0 34 34">${g.ic}</svg><b>${g.n}</b><span>${g.d}</span>${BEST[g.id]?`<i>Record ${BEST[g.id]}</i>`:''}</button>`).join('');
+const GPH={libre:['renard'],qcm:['blaireau'],sosies:['fouine','martre'],eco:['marmotte']};const GCOL={libre:'#183f30',qcm:'#6f8f3a',sosies:'#b5651d',eco:'#2f6f8f'};
+const HERO=['renard','lynx','loutre','blaireau','martre','cerf','chevreuil','ecureuil','herisson','hulotte','marmotte','lievre','chamois','genette','loir'];
+function heroPhoto(){const L=HERO.filter(s=>DATA.spp[s]);const s=L[Math.floor(Math.random()*L.length)];if(!s)return;spPhoto(s).then(u=>{if(u){$('#hero-img').src=u;$('#hero-cred').textContent=BY[s].fr}})}
+function gamePhotos(){document.querySelectorAll('.game .gph').forEach(d=>{const ids=d.dataset.sp.split(',');d.innerHTML=ids.map(()=>'<img alt="">').join('');ids.forEach((id,i)=>spPhoto(id).then(u=>{if(u)d.children[i].src=u}))})}
+function renderGames(){heroPhoto();setTimeout(gamePhotos,0);$('#games').innerHTML=GAMES.map(g=>`<button class="game" data-g="${g.id}" style="--gc:${GCOL[g.id]||'#183f30'}"><div class="gph" data-sp="${(GPH[g.id]||['renard']).join(',')}"></div><svg viewBox="0 0 34 34">${g.ic}</svg><b>${g.n}</b><span>${g.d}</span>${BEST[g.id]?`<i>Record ${BEST[g.id]}</i>`:''}</button>`).join('');
  $('#games').onclick=e=>{const b=e.target.closest('.game');if(b)start(b.dataset.g)}}
 
 let G=null;
@@ -853,8 +914,14 @@ async function fillEx(root){for(const d of root.querySelectorAll('.kex:not([data
  let L=[];for(const id of ids){L=L.concat(photosOf(id,[ty],false).slice(0,ids.length>1?2:4).map(i=>[id,i]))}L=L.slice(0,4);if(!L.length){d.remove();continue}
  d.innerHTML=L.map(([id,i])=>`<button data-i="${i}" aria-label="Exemple : ${esc(BY[id].fr)}"><img alt=""><span>${esc(BY[id].fr)}</span></button>`).join('');
  d.querySelectorAll('button').forEach(async b=>{const i=+b.dataset.i;try{const u=EXURL[i]||(EXURL[i]=await photoURL(i));b.querySelector('img').src=u;b.onclick=async e=>{e.preventDefault();e.stopPropagation();const r=DATA.ph[i];const xs=await allURLs(i);lightboxObs([u,...xs],0,`${esc(BY[r[0]]?BY[r[0]].fr:SPECIES[r[0]].fr)} · ${where(r)} · ${credit(r)}`,null,true)}}catch(e){b.remove()}})}}
-function accFiche(){const root=$('#fiche');if(!root||root.querySelector('.fnav'))return;
- const mk=(title,nodes,open,id)=>{const d=document.createElement('details');d.className='acc';d.id=id;if(open)d.open=true;const s=document.createElement('summary');s.textContent=title;d.appendChild(s);const body=document.createElement('div');body.className='acc-b';nodes[0].before(d);nodes.forEach(n=>body.appendChild(n));d.appendChild(body);return d};
+const STY={'Empreintes et voies':['T'],'Fèces, crottes et pelotes':['S'],'Terriers, gîtes et nids':['C'],'Reliefs de repas et constructions':['C'],'Os, crânes et carcasses':['B'],'Mues':['M'],'Autres indices : poils, plumes, œufs…':['H','F','E']};
+const SICO={'Présentation':'🌿','Périodes d’activité':'📅','Identification':'🔎','Confusions possibles':'⚖️','Cartes':'🗺️'};
+function secThumbs(sid,secs){secs.forEach(d=>{const t=d.querySelector('.stt').textContent,box=d.querySelector('.sth');const ty=STY[t];
+ if(ty){const L=photosOf(sid,ty,false);if(L.length){photoURL(L[Math.floor(Math.random()*Math.min(L.length,6))]).then(u=>{box.innerHTML=`<img src="${u}" alt="">`}).catch(()=>{});box.dataset.n=L.length;return}}
+ if(t==='Présentation'&&DATA.spp[sid]){spPhoto(sid).then(u=>{if(u)box.innerHTML=`<img src="${u}" alt="">`});return}
+ box.textContent=SICO[t]||'•';box.classList.add('ico')})}
+function accFiche(sid){const root=$('#fiche');if(!root||root.querySelector('.fnav'))return;
+ const mk=(title,nodes,open,id)=>{const d=document.createElement('details');d.className='acc';d.id=id;if(open)d.open=true;const s=document.createElement('summary');s.innerHTML=`<span class="sth"></span><span class="stt">${esc(title)}</span>`;d.appendChild(s);const body=document.createElement('div');body.className='acc-b';nodes[0].before(d);nodes.forEach(n=>body.appendChild(n));d.appendChild(body);return d};
  const secs=[];let k=0;
  const inf=root.querySelector('.infos');if(inf)secs.push(mk('Présentation',[inf],true,'sec-pres'));
  root.querySelectorAll(':scope > article.ind').forEach(a=>{const h3=a.querySelector('h3');const t=h3?h3.textContent:'Section';if(h3)h3.remove();const id='sec-'+(k++);secs.push(mk(t,[a],a.classList.contains('idsum'),id))});
@@ -863,7 +930,7 @@ function accFiche(){const root=$('#fiche');if(!root||root.querySelector('.fnav')
  if(mp)secs.push(mk('Cartes',[mp],false,'sec-cartes'));
  const src=[...root.querySelectorAll(':scope > p.note')].find(p=>/^Sources de cette fiche/.test(p.textContent));if(src){src.classList.add('fsrc')}
  const nav=document.createElement('nav');nav.className='fnav';nav.setAttribute('aria-label','Sections de la fiche');
- nav.innerHTML=secs.map(d=>`<button data-t="${d.id}">${esc(d.querySelector('summary').textContent)}</button>`).join('')+`<button data-t="all">Tout ouvrir</button>`;
+ secThumbs(sid,secs);nav.innerHTML=secs.map(d=>`<button data-t="${d.id}">${esc(d.querySelector('.stt').textContent)}</button>`).join('')+`<button data-t="all">Tout ouvrir</button>`;
  const head=root.querySelector('.fhead');head.after(nav);
  nav.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t==='all'){const op=!secs.every(d=>d.open);secs.forEach(d=>d.open=op);b.textContent=op?'Tout fermer':'Tout ouvrir';return}const d=$('#'+b.dataset.t);d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}}
 /* ---------- clés : moteur ---------- */
@@ -886,10 +953,12 @@ function FECX(s,x){if(!(x.ty||[]).includes('S'))return'';const f=FECC[s.id];if(!
  return `<dl class="mini"><dt>Longueur</dt><dd>${esc(f[0])}</dd><dt>Diamètre</dt><dd>${esc(f[1])}</dd>${f[2]?`<dt>Odeur</dt><dd>${esc(f[2])}</dd>`:''}<dt>Fiabilité</dt><dd>${esc(f[3])}</dd></dl>`}
 function compHTML(C){const head=C.cols.length>1?`<thead><tr><th></th>${C.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead>`:'';
  return `<section class="kcard"><h2>${esc(C.t)}</h2><div class="scroll"><table class="ktab">${head}<tbody>${C.rows.map(r=>`<tr><th>${esc(r[0])}</th>${r.slice(1).map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${C.note?`<p class="kn">${esc(C.note)}</p>`:''}<p class="ksrc">${esc(C.src)}</p></section>`}
+const KTH={emp:'canid_renard',fec:'fec_torsade',main:'sp:mulot',crane:'molaires_triangles',mand:'sorex',ccarn:'sp:renard',ecarn:'must_fan',pcarn:'sp:martre'};
+const KCOL={emp:'#183f30',fec:'#8a5a2b',main:'#6f8f3a',crane:'#2f6f8f',mand:'#5a4a8a',ccarn:'#b5651d',ecarn:'#2c6a50',pcarn:'#7a6a2a'};
 function renderCles(h){const box=$('#cles');
  if(h==='cles'){box.innerHTML=`<h1>Clés</h1><p class="note" style="margin:6px 0 20px">Clés illustrées, tirées des documents de formation.</p>
-  <div class="klist">${KORDER.filter(k=>KEYS[k]).map(k=>[k,KEYS[k]]).map(([k,K])=>`<a class="krow" href="#cle-${k}"><b>${esc(K.t)}</b><span>${Object.keys(kPaths(k)).length} espèces</span></a>`).join('')}
-  <a class="krow" href="#methode"><b>Méthode de lecture des indices</b><span>Empreintes, voies, crottes, plumées, mues</span></a></div>`;return}
+  <div class="kgrid">${KORDER.filter(k=>KEYS[k]).map(k=>[k,KEYS[k]]).map(([k,K])=>`<a class="kcardl" href="#cle-${k}" style="--gc:${KCOL[k]}"><div class="kth">${KTH[k].startsWith('sp:')?`<img data-spp="${KTH[k].slice(3)}" alt="">`:FIG[KTH[k]]||''}</div><b>${esc(K.t)}</b><span>${Object.keys(kPaths(k)).length} espèces</span></a>`).join('')}</div><div class="klist" style="margin-top:14px">
+  <a class="krow" href="#methode"><b>Méthode de lecture des indices</b><span>Empreintes, voies, crottes, plumées, mues</span></a></div>`;lazySpp(box);return}
  if(h.startsWith('id-')){const sid=h.slice(3),s=BY[sid];if(!s){location.hash='#cles';return}
   const ks=keysOf(sid),C=COMP[sid];
   box.innerHTML=`<a class="back" href="#fiche-${sid}">${esc(s.fr)}</a><span class="eyebrow" style="display:block;margin-top:14px">Identification complète</span><h1 style="margin-top:4px">${esc(s.fr)}</h1><p class="la1">${esc(s.la)}</p>
@@ -1059,7 +1128,7 @@ $('#m-yes').onclick=()=>{$('#modal').classList.remove('on');if(mYes)mYes()};$('#
 function show(v){['jouer','partie','scanner','fiches','fiche','progres','methode','cles'].forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));
  const nav=v==='partie'?'jouer':v==='fiche'?'fiches':v==='methode'?'cles':v; document.querySelectorAll('nav.main a').forEach(a=>{if(a.dataset.v===nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 function route(){const h=location.hash.slice(1)||'jouer';
- if(h.startsWith('fiche-')){stopTimer();show('fiche');renderFiche(h.slice(6));accFiche();return}
+ if(h.startsWith('fiche-')){stopTimer();show('fiche');renderFiche(h.slice(6));accFiche(h.slice(6));return}
  if(h==='cles'||h.startsWith('cle-')||h.startsWith('id-')){if(G){stopTimer();if(!G.done)G=null}show('cles');renderCles(h);window.scrollTo(0,0);return}
  if(G&&h==='jouer'&&!G.done&&G.keep){G.keep=false;show('partie');return}
  if(G&&h!=='jouer'){stopTimer();if(!G.done)G=null}
