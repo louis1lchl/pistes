@@ -366,6 +366,10 @@ details.acc[open]>summary{border-bottom:1px solid var(--line);margin-bottom:12px
 .kpath li::before{background:var(--pine)}
 .btn{background:var(--pine);color:var(--pineInk)}
 .btn.ghost{background:var(--soft);color:var(--pine)}
+
+.maps:has(.offm){grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+
+#map2 .land,#map3 .land{fill:var(--card)}#map2 .dep path,#map3 .dep path{fill:none;stroke:light-dark(#b9c2b6,#34443b);stroke-width:.6}#map2 .reg path,#map3 .reg path{fill:none;stroke:light-dark(#4f5d55,#93a69a);stroke-width:1.5}#map3 .dep path:hover,#map2 .dep path:hover{fill:color-mix(in srgb,var(--lichen) 25%,transparent)}
 </style>
 </head>
 <body>
@@ -1061,7 +1065,7 @@ function renderFiche(id){const s=BY[id];if(!s){location.hash='#fiches';return}co
  ${s.src?`<p class="note" style="margin:4px 0 0">Sources de cette fiche : ${esc(s.src)}.</p>`:''}
  <h2 class="fh2">Cartes</h2>
  <div class="maps"><div><h3>Observations iNaturalist</h3><div id="map"></div><div class="legend"><b style="background:#fec44f"></b>1 obs. <b style="background:#fe9929"></b>2–4 <b style="background:#d95f0e"></b>5–19 <b style="background:#8c2d04"></b>20 et +</div><p class="note" id="map-msg"></p></div>
- <div><h3>Aire de répartition</h3><div id="map2"></div><div class="legend"><b style="background:#3f8f5a"></b>aire de répartition connue</div><p class="note" id="map2-msg"></p></div></div>
+ <div><h3>Aire de répartition</h3><div id="map2"></div><div class="legend"><b style="background:#3f8f5a"></b>aire de répartition connue</div><p class="note" id="map2-msg"></p></div>${(typeof OFFMAP!=='undefined'&&OFFMAP[s.id])?`<div class="offm"><h3>Carte officielle</h3><div id="map3"></div><div class="legend"><b style="background:#b5472d"></b>présence</div><p class="note" id="map3-msg"></p></div>`:''}</div>
 `;
  $('#f-train').onclick=()=>trainOn(s);
  $('#fiche').onclick=e=>{const m=e.target.closest('[data-more]');if(m){loadStrip(s,SECT[+m.dataset.more]);return}
@@ -1091,6 +1095,11 @@ function drawMap(s){const box=$('#map'),msg=$('#map-msg');
   <path d="${land}" class="land"/>${R?`<g clip-path="url(#frclip2)"><rect x="15" y="92" width="690" height="662" fill="#3f8f5a" mask="url(#rmask)"/></g>`:''}
   <g class="dep">${FRMAP.departements.map(d=>`<path d="${d[2]}"><title>${esc(d[1])} (${esc(d[0])})</title></path>`).join('')}</g><g class="reg">${FRMAP.regions.map(r=>`<path d="${r[2]}"/>`).join('')}</g></svg>`;
   m2.textContent=R?'UICN, Liste rouge mondiale':s.g==='dom'?'Espèce domestique : pas de carte d’aire naturelle.':'Pas de carte d’aire de répartition disponible pour cette espèce : fiez-vous au texte de répartition.'}
+ {const b3=$('#map3'),O=(typeof OFFMAP!=='undefined')&&OFFMAP[s.id];if(b3&&O){
+  b3.innerHTML=`<svg viewBox="15 92 690 662" role="img" aria-label="Carte officielle de répartition de ${esc(s.fr)}"><defs><clipPath id="frclip3"><path d="${land}"/></clipPath><mask id="omask" maskUnits="userSpaceOnUse" x="15" y="92" width="690" height="662"><image href="data:image/png;base64,${O.png}" x="15" y="92" width="690" height="662" preserveAspectRatio="none"/></mask></defs>
+  <path d="${land}" class="land"/><g clip-path="url(#frclip3)"><rect x="15" y="92" width="690" height="662" fill="#b5472d" mask="url(#omask)"/></g>
+  <g class="dep">${FRMAP.departements.map(d=>`<path d="${d[2]}"><title>${esc(d[1])} (${esc(d[0])})</title></path>`).join('')}</g><g class="reg">${FRMAP.regions.map(r=>`<path d="${r[2]}"/>`).join('')}</g></svg>`;
+  $('#map3-msg').textContent='Source : '+O.src+', d’après les documents de la formation petits carnivores (CPIE Brenne). Carte redessinée, précision ≈ 10 km.'}}
  msg.classList.add('hide');msg.textContent=cells.length?`${fmt(cells.length)} mailles avec au moins une observation.`:'Aucune observation iNaturalist en France pour cette espèce : fiez-vous au texte de répartition.'}
 const MOIS='JFMAMJJASOND',MOISL=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const RYTH={nuit:'Surtout nocturne',crep:'Crépusculaire et nocturne',jour:'Diurne',jn:'Jour et nuit, par cycles courts'};
